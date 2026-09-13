@@ -17,6 +17,7 @@
     --line: #dccfa8;
     --accent: #2f7a5e;
     --accent-ink: #ffffff;
+    --accent-tint: rgba(47, 122, 94, 0.16);
     --shadow: rgba(42, 38, 32, 0.14);
 
     --c1: #a65a44; /* Породица */
@@ -44,6 +45,7 @@
       --line: #3c4b41;
       --accent: #6fd6a8;
       --accent-ink: #12231a;
+      --accent-tint: rgba(111, 214, 168, 0.2);
       --shadow: rgba(0, 0, 0, 0.35);
 
       --c1: #d98f79;
@@ -71,6 +73,7 @@
     --line: #3c4b41;
     --accent: #6fd6a8;
     --accent-ink: #12231a;
+    --accent-tint: rgba(111, 214, 168, 0.2);
     --shadow: rgba(0, 0, 0, 0.35);
 
     --c1: #d98f79;
@@ -249,7 +252,7 @@
   }
 
   .stop-status.done {
-    background: color-mix(in srgb, var(--accent) 22%, transparent);
+    background: var(--accent-tint);
     color: var(--accent);
   }
 
