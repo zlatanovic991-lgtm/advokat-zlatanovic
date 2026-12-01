@@ -1315,14 +1315,17 @@ function gAutoLinkEvents(){
   let dbChanged = false;
 
   gCalendarEvents.forEach(ev => {
-    // Preskoči samo ručno povezane (nisu u autoLinked)
-    if(links[ev.id] && !autoLinked[ev.id]) return;
-
     const title = ev.summary || '';
     const desc  = ev.description || '';
     const haystack = normalizeStr(title + ' ' + desc);
 
+    // Ako je događaj već povezan sa predmetom (ručno ili automatski), koristi taj predmet direktno
     let matchedPredmet = null;
+    const vecPovezanId = gLinkPredmetId(links[ev.id]);
+    if(vecPovezanId){
+      matchedPredmet = getPredmet(vecPovezanId);
+    } else if(!(links[ev.id] && !autoLinked[ev.id])){
+      // Nije povezan (ili je ručno povezan samo sa klijentom, bez predmeta) — probaj da pronađeš predmet
 
     // 1. Po sudskom broju — mora biti zasebna celina
     for(const p of db.predmeti){
@@ -1364,13 +1367,15 @@ function gAutoLinkEvents(){
       }
     }
 
-    if(matchedPredmet){
-      if(links[ev.id] !== matchedPredmet.id){
+      if(matchedPredmet){
         links[ev.id] = matchedPredmet.id;
         autoLinked[ev.id] = true;
         changed = true;
         console.log(`[AutoLink] "${ev.summary}" → predmet ${matchedPredmet.interni}`);
       }
+    }
+
+    if(matchedPredmet){
       // Ako događaj ne izgleda kao konsultacije/rok/privatno, tretiraj ga kao ročište i povuci datum/vreme sa kalendara u predmet
       const lowTitle = normalizeStr(title);
       const jePrivatno = ev.colorId==='8' || lowTitle.startsWith('privatno');
