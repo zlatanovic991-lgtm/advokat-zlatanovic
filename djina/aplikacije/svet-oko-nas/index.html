@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Свет око нас</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #f5efde;
+    --surface: #fbf7ec;
+    --surface-2: #efe6cc;
+    --ink: #2a2620;
+    --ink-muted: #6b6046;
+    --line: #dccfa8;
+    --accent: #2f7a5e;
+    --accent-ink: #ffffff;
+    --accent-tint: rgba(47, 122, 94, 0.16);
+    --shadow: rgba(42, 38, 32, 0.14);
+
+    --c1: #a65a44; /* Породица */
+    --c2: #c98a1e; /* Школа */
+    --c3: #2e7a8c; /* Насеље */
+    --c4: #b23a6b; /* Празници и обичаји */
+    --c5: #5b6fc7; /* Осећања */
+    --c6: #6a4c93; /* Права и обавезе */
+    --c7: #3f9668; /* Чувајмо своје здравље */
+    --c8: #d6572c; /* Опасности у кући */
+
+    --cq: #2f7a5e; /* питање */
+    --cr: #2e6fa3; /* истраживање */
+    --cc: #c98a1e; /* стварање */
+    --ck: #6a4c93; /* рефлексија */
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1b2420;
+      --surface: #232f29;
+      --surface-2: #2c3b33;
+      --ink: #ede6d3;
+      --ink-muted: #a8aa97;
+      --line: #3c4b41;
+      --accent: #6fd6a8;
+      --accent-ink: #12231a;
+      --accent-tint: rgba(111, 214, 168, 0.2);
+      --shadow: rgba(0, 0, 0, 0.35);
+
+      --c1: #d98f79;
+      --c2: #f0be5c;
+      --c3: #6fc4db;
+      --c4: #e37da8;
+      --c5: #9fadef;
+      --c6: #b295d8;
+      --c7: #7fd6a8;
+      --c8: #f09468;
+
+      --cq: #6fd6a8;
+      --cr: #7fbbe8;
+      --cc: #f0be5c;
+      --ck: #b295d8;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #1b2420;
+    --surface: #232f29;
+    --surface-2: #2c3b33;
+    --ink: #ede6d3;
+    --ink-muted: #a8aa97;
+    --line: #3c4b41;
+    --accent: #6fd6a8;
+    --accent-ink: #12231a;
+    --accent-tint: rgba(111, 214, 168, 0.2);
+    --shadow: rgba(0, 0, 0, 0.35);
+
+    --c1: #d98f79;
+    --c2: #f0be5c;
+    --c3: #6fc4db;
+    --c4: #e37da8;
+    --c5: #9fadef;
+    --c6: #b295d8;
+    --c7: #7fd6a8;
+    --c8: #f09468;
+
+    --cq: #6fd6a8;
+    --cr: #7fbbe8;
+    --cc: #f0be5c;
+    --ck: #b295d8;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Nunito", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .display {
+    font-family: "Baloo 2", "Nunito", system-ui, sans-serif;
+    text-wrap: balance;
+    margin: 0;
+  }
+
+  button {
+    font-family: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 28px 20px 64px;
+  }
+
+  /* ---------- Map view ---------- */
+
+  .intro {
+    text-align: center;
+    padding: 8px 0 28px;
+  }
+
+  .intro-compass {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 10px;
+    color: var(--accent);
+  }
+
+  .intro h1 {
+    font-size: clamp(1.7rem, 5vw, 2.3rem);
+    font-weight: 800;
+  }
+
+  .intro p {
+    margin: 10px auto 0;
+    max-width: 46ch;
+    color: var(--ink-muted);
+    font-size: 1.02rem;
+    line-height: 1.5;
+  }
+
+  .progress-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 14px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--ink-muted);
+    font-size: 0.85rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .trail {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 8px;
+  }
+
+  .trail::before {
+    content: "";
+    position: absolute;
+    left: 26px;
+    top: 26px;
+    bottom: 26px;
+    width: 2px;
+    background-image: repeating-linear-gradient(to bottom, var(--line) 0 8px, transparent 8px 18px);
+  }
+
+  .stop {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    padding: 12px 16px 12px 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: 0 2px 0 var(--shadow);
+    text-align: left;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .stop:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px var(--shadow);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stop { transition: none; }
+    .stop:hover { transform: none; }
+  }
+
+  .badge {
+    flex: 0 0 auto;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+  }
+
+  .badge svg { width: 26px; height: 26px; }
+
+  .stop-body {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .stop-title {
+    font-family: "Baloo 2", sans-serif;
+    font-weight: 700;
+    font-size: 1.12rem;
+  }
+
+  .stop-teaser {
+    margin-top: 2px;
+    color: var(--ink-muted);
+    font-size: 0.88rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .stop-status {
+    flex: 0 0 auto;
+    font-size: 0.82rem;
+    font-weight: 800;
+    padding: 5px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .stop-status.done {
+    background: var(--accent-tint);
+    color: var(--accent);
+  }
+
+  .stop-status.todo {
+    color: var(--ink-muted);
+  }
+
+  .reset-row {
+    text-align: center;
+    margin-top: 34px;
+  }
+
+  .reset-row button {
+    background: none;
+    border: none;
+    color: var(--ink-muted);
+    font-size: 0.82rem;
+    text-decoration: underline;
+    padding: 6px;
+  }
+
+  /* ---------- Step view ---------- */
+
+  #view-step { display: none; }
+
+  .step-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+  }
+
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--ink-muted);
+    padding: 8px 4px;
+  }
+
+  .back-btn svg { width: 18px; height: 18px; }
+  .back-btn:hover { color: var(--ink); }
+
+  .area-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: "Baloo 2", sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+  }
+
+  .area-tag .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+  }
+
+  .dots {
+    display: flex;
+    gap: 7px;
+  }
+
+  .dots span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+  }
+
+  .dots span.filled {
+    background: var(--step-color, var(--accent));
+    border-color: var(--step-color, var(--accent));
+  }
+
+  .page-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: clamp(22px, 5vw, 36px);
+    box-shadow: 0 3px 0 var(--shadow);
+  }
+
+  .ribbon {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--step-color, var(--accent));
+  }
+
+  .ribbon svg { width: 16px; height: 16px; }
+
+  .step-question {
+    margin-top: 20px;
+    font-family: "Baloo 2", sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.25rem, 4.4vw, 1.6rem);
+    line-height: 1.4;
+  }
+
+  .step-hint {
+    margin-top: 14px;
+    font-style: italic;
+    color: var(--ink-muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .card-footer {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px dashed var(--line);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .next-hint {
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+  }
+
+  .gotovo-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    border-radius: 999px;
+    padding: 13px 26px;
+    font-family: "Baloo 2", sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: #fff;
+    background: var(--step-color, var(--accent));
+    box-shadow: 0 3px 0 var(--shadow);
+    transition: transform 0.1s ease;
+  }
+
+  .gotovo-btn:hover { transform: translateY(-1px); }
+  .gotovo-btn:active { transform: translateY(1px); }
+  .gotovo-btn svg { width: 20px; height: 20px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gotovo-btn { transition: none; }
+    .gotovo-btn:hover, .gotovo-btn:active { transform: none; }
+  }
+
+  /* ---------- Toast ---------- */
+
+  #toast {
+    position: fixed;
+    left: 50%;
+    bottom: 26px;
+    transform: translate(-50%, 20px);
+    background: var(--ink);
+    color: var(--bg);
+    padding: 12px 20px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    max-width: calc(100vw - 32px);
+    text-align: center;
+  }
+
+  #toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #toast { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M14.8 9.2 13 14l-4.8 1.8L10 11z" fill="currentColor" stroke="none"/>
+      <circle cx="12" cy="12" r="1"/>
+    </symbol>
+    <symbol id="i-magnifier" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="10.5" cy="10.5" r="6.5"/>
+      <line x1="15.2" y1="15.2" x2="20.5" y2="20.5"/>
+    </symbol>
+    <symbol id="i-brush" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 13 16 6a2.1 2.1 0 0 1 3 3l-7 7"/>
+      <path d="M9 13c-1 3-2 3.5-4 4 1-2 .3-3.4-1-4 1.6-1.6 3.6-1.4 5 0z"/>
+    </symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="10" r="6"/>
+      <line x1="9.3" y1="18.5" x2="14.7" y2="18.5"/>
+      <line x1="10" y1="21" x2="14" y2="21"/>
+    </symbol>
+    <symbol id="i-family" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 11 12 4l8 7"/>
+      <path d="M6 10.5V20h12v-9.5"/>
+      <path d="M12 14.5c-1.3-1.6-3.6-.4-3.6 1.1 0 1.7 3.6 3.4 3.6 3.4s3.6-1.7 3.6-3.4c0-1.5-2.3-2.7-3.6-1.1z" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-school" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 6c-2-1.4-5-1.8-8-1v13c3-.8 6-.4 8 1 2-1.4 5-1.8 8-1V5c-3-.8-6-.4-8 1z"/>
+      <line x1="12" y1="6" x2="12" y2="19"/>
+    </symbol>
+    <symbol id="i-town" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2.5" y="11" width="6" height="9"/>
+      <rect x="9.5" y="6" width="7" height="14"/>
+      <path d="M17.5 11 21 8.3 21 20"/>
+      <line x1="12.2" y1="9.5" x2="14" y2="9.5"/>
+      <line x1="12.2" y1="12.5" x2="14" y2="12.5"/>
+      <line x1="12.2" y1="15.5" x2="14" y2="15.5"/>
+    </symbol>
+    <symbol id="i-holiday" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+      <path d="M12 2.5l2.6 5.9 6.4.7-4.8 4.4 1.4 6.3-5.6-3.3-5.6 3.3 1.4-6.3-4.8-4.4 6.4-.7z"/>
+    </symbol>
+    <symbol id="i-feelings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="13.2" r="6.8"/>
+      <circle cx="9.6" cy="12" r="0.9" fill="currentColor" stroke="none"/>
+      <circle cx="14.4" cy="12" r="0.9" fill="currentColor" stroke="none"/>
+      <path d="M9 15.6c1.2 1.3 4.8 1.3 6 0"/>
+      <path d="M12 4.6c-.6-.9-2.2-.9-2.2.5 0 1 2.2 2 2.2 2s2.2-1 2.2-2c0-1.4-1.6-1.4-2.2-.5z" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-rights" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="3" x2="12" y2="18"/>
+      <line x1="5" y1="7" x2="19" y2="7"/>
+      <path d="M5 7 2.3 12.5a2.9 2.9 0 0 0 5.4 0z"/>
+      <path d="M19 7l-2.7 5.5a2.9 2.9 0 0 0 5.4 0z"/>
+      <line x1="8.5" y1="20.5" x2="15.5" y2="20.5"/>
+    </symbol>
+    <symbol id="i-health" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 20 4.5 13.2a4.2 4.2 0 0 1 6-6l1.5 1.4 1.5-1.4a4.2 4.2 0 0 1 6 6z"/>
+      <polyline points="7.2,13 9.3,13 10.4,10 12.4,15.5 13.5,13 16.2,13"/>
+    </symbol>
+    <symbol id="i-danger" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3 22.5 21H1.5z"/>
+      <line x1="12" y1="9.3" x2="12" y2="14.3"/>
+      <circle cx="12" cy="17.4" r="1" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/>
+      <polyline points="7.5,12.2 10.5,15.3 16.8,8.7"/>
+    </symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="20" y1="12" x2="5" y2="12"/>
+      <polyline points="11,6 5,12 11,18"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+
+  <div id="view-map">
+    <div class="intro">
+      <svg class="intro-compass" viewBox="0 0 24 24"><use href="#i-compass"/></svg>
+      <h1>Свет око нас</h1>
+      <p>Изабери област коју желиш да истражиш. Свака те води кроз четири корака — питање, истраживање, стварање и размишљање.</p>
+      <div class="progress-pill" id="progress-pill">Завршено 0/8 области</div>
+    </div>
+
+    <div class="trail" id="trail"></div>
+
+    <div class="reset-row">
+      <button type="button" id="reset-btn">Обриши сав напредак</button>
+    </div>
+  </div>
+
+  <div id="view-step">
+    <div class="step-header">
+      <button type="button" class="back-btn" id="back-btn">
+        <svg viewBox="0 0 24 24"><use href="#i-arrow-left"/></svg>
+        Назад на мапу
+      </button>
+      <div class="area-tag">
+        <span class="dot" id="area-dot"></span>
+        <span id="area-name"></span>
+      </div>
+      <div class="dots" id="dots"></div>
+    </div>
+
+    <div class="page-card">
+      <span class="ribbon" id="ribbon">
+        <svg id="ribbon-icon"><use href=""/></svg>
+        <span id="ribbon-label"></span>
+      </span>
+      <h2 class="step-question" id="step-question"></h2>
+      <p class="step-hint" id="step-hint"></p>
+
+      <div class="card-footer">
+        <span class="next-hint" id="next-hint"></span>
+        <button type="button" class="gotovo-btn" id="gotovo-btn">
+          <svg viewBox="0 0 24 24"><use href="#i-check"/></svg>
+          Готово
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var STEP_ORDER = ["question", "research", "create", "reflect"];
+
+  var STEP_TYPES = {
+    question: { label: "Полазно питање", hint: "Нема тачног одговора — само размисли и попричај о томе.", icon: "i-compass", colorVar: "--cq" },
+    research: { label: "Истраживачки задатак", hint: "Ово радиш уживо — питај и слушај некога код куће.", icon: "i-magnifier", colorVar: "--cr" },
+    create: { label: "Корак стварања", hint: "Нацртај, направи или одглуми — ван апликације.", icon: "i-brush", colorVar: "--cc" },
+    reflect: { label: "Рефлексија", hint: "Само размисли шта си данас научио/научила.", icon: "i-bulb", colorVar: "--ck" }
+  };
+
+  var AREAS = [
+    {
+      id: "porodica", name: "Породица", icon: "i-family", color: "--c1",
+      steps: {
+        question: "Ко све чини твоју породицу и по чему је свака породица посебна?",
+        research: "Питај маму, тату или неку старију особу код куће: „Како си изгледао/изгледала кад си био/била мало дете?“ и „Које је правило у нашој породици теби најважније?“",
+        create: "Нацртај своју породицу док заједно раде нешто лепо — ручају, шетају или се играју. Означи ко је ко на цртежу.",
+        reflect: "Шта си ново сазнао/сазнала о својој породици данас? Да ли те је нешто изненадило?"
+      }
+    },
+    {
+      id: "skola", name: "Школа", icon: "i-school", color: "--c2",
+      steps: {
+        question: "Зашто идемо у школу и шта би се десило кад школа не би постојала?",
+        research: "Питај некога код куће: „Која ти је најлепша успомена из школе?“ или „Која су се школска правила променила откад си ти био/била ђак/ђачица?“",
+        create: "Нацртај своју учионицу онако како је замишљаш, или одглуми час — буди пет минута „учитељ/учитељица“ некоме код куће.",
+        reflect: "Шта ти се највише свиђа у школи? Шта би променио/променила да ти прописујеш правила?"
+      }
+    },
+    {
+      id: "naselje", name: "Насеље", icon: "i-town", color: "--c3",
+      steps: {
+        question: "Шта чини једно насеље лепим местом за живот?",
+        research: "Питај укућане: „Која су важна места у нашем насељу — продавница, амбуланта, пошта, парк? Ко тамо ради и шта ради?“",
+        create: "Нацртај мапу свог насеља са местима која познајеш, или направи мали „град“ од коцкица и играчака.",
+        reflect: "Шта би волео/волела да се дода или промени у твом насељу да буде још лепше?"
+      }
+    },
+    {
+      id: "praznici", name: "Празници и обичаји", icon: "i-holiday", color: "--c4",
+      steps: {
+        question: "Зашто људи славе празнике и по чему су обичаји твоје породице посебни?",
+        research: "Питај баку, деку или родитеље: „Како сте славили овај празник кад сте били деца? Да ли се нешто променило до данас?“",
+        create: "Направи украс или честитку за најближи празник, или заједно с породицом одглуми један обичај који славите.",
+        reflect: "Који ти је обичај најдражи и зашто мислиш да је важно да га чувамо?"
+      }
+    },
+    {
+      id: "osecanja", name: "Осећања", icon: "i-feelings", color: "--c5",
+      steps: {
+        question: "Како препознајемо шта осећамо и зашто је у реду сваки дан осећати се другачије?",
+        research: "Питај некога код куће: „Када си последњи пут био/била јако срећан/срећна или тужан/тужна? Шта ти је тада помогло?“",
+        create: "Стани пред огледало и покажи изразом лица срећу, тугу, страх, љутњу и изненађење. Можеш и нацртати лице за свако осећање.",
+        reflect: "Које осећање код тебе данас преовладава? Шта теби помаже кад ти је тешко?"
+      }
+    },
+    {
+      id: "prava", name: "Права и обавезе", icon: "i-rights", color: "--c6",
+      steps: {
+        question: "Које право имаш као дете, а коју обавезу имаш према другима?",
+        research: "Питај родитеље: „Које су моје обавезе код куће? А које обавезе ви имате према мени?“",
+        create: "Нацртај или напиши листу — три своја права и три своје обавезе — па је окачи на видно место у својој соби.",
+        reflect: "Да ли ти је лакше да испуниш обавезу кад знаш и своје право? Зашто мислиш да је то тако?"
+      }
+    },
+    {
+      id: "zdravlje", name: "Чувајмо своје здравље", icon: "i-health", color: "--c7",
+      steps: {
+        question: "Шта све радимо сваки дан да бисмо остали здрави и снажни?",
+        research: "Питај некога код куће: „Које те навике одржавају здравим? Шта смо данас јели, а шта би требало да једемо чешће?“",
+        create: "Направи „план здравог дана“ — нацртај или испричај шта ћеш сутра јести, колико ћеш спавати и како ћеш се кретати.",
+        reflect: "Која ти је здрава навика најтежа да одржиш, а која најлакша?"
+      }
+    },
+    {
+      id: "opasnosti", name: "Опасности у кући", icon: "i-danger", color: "--c8",
+      steps: {
+        question: "Које ствари у кући могу бити опасне ако се не користе пажљиво?",
+        research: "Обиђи стан или кућу заједно са одраслом особом и питај: „Које су опасне ствари овде и зашто их не смем сам/сама да користим?“",
+        create: "Уз дозволу одрасле особе, нацртај знак упозорења (нпр. „Пажња, вруће!“) и постави га поред те опасне ствари.",
+        reflect: "Шта ћеш урадити ако следећи пут код куће видиш нешто опасно?"
+      }
+    }
+  ];
+
+  var PROGRESS_KEY = "svet-oko-nas-progress";
+
+  function loadProgress() {
+    try {
+      var raw = localStorage.getItem(PROGRESS_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveProgress(list) {
+    try {
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify(list));
+    } catch (e) { /* ignore — per-viewer convenience only */ }
+  }
+
+  var state = { areaIndex: 0, stepIndex: 0 };
+
+  var viewMap = document.getElementById("view-map");
+  var viewStep = document.getElementById("view-step");
+  var trailEl = document.getElementById("trail");
+  var progressPill = document.getElementById("progress-pill");
+
+  function renderMap() {
+    var done = loadProgress();
+    progressPill.textContent = "Завршено " + done.length + "/" + AREAS.length + " области";
+
+    trailEl.innerHTML = "";
+    AREAS.forEach(function (area, idx) {
+      var isDone = done.indexOf(area.id) !== -1;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "stop";
+      btn.setAttribute("aria-label", area.name + (isDone ? " — завршено" : " — почни"));
+
+      var badge = document.createElement("span");
+      badge.className = "badge";
+      badge.style.background = "var(" + area.color + ")";
+      badge.innerHTML = '<svg viewBox="0 0 24 24"><use href="#' + area.icon + '"/></svg>';
+
+      var body = document.createElement("span");
+      body.className = "stop-body";
+      var title = document.createElement("span");
+      title.className = "stop-title display";
+      title.textContent = area.name;
+      var teaser = document.createElement("span");
+      teaser.className = "stop-teaser";
+      teaser.textContent = area.steps.question;
+      body.appendChild(title);
+      body.appendChild(document.createElement("br"));
+      body.appendChild(teaser);
+
+      var status = document.createElement("span");
+      status.className = "stop-status " + (isDone ? "done" : "todo");
+      status.textContent = isDone ? "Завршено ✓" : "Крени →";
+
+      btn.appendChild(badge);
+      btn.appendChild(body);
+      btn.appendChild(status);
+      btn.addEventListener("click", function () { openArea(idx); });
+
+      trailEl.appendChild(btn);
+    });
+  }
+
+  function openArea(idx) {
+    state.areaIndex = idx;
+    state.stepIndex = 0;
+    viewMap.style.display = "none";
+    viewStep.style.display = "block";
+    renderStep();
+    window.scrollTo(0, 0);
+  }
+
+  function backToMap() {
+    viewStep.style.display = "none";
+    viewMap.style.display = "block";
+    renderMap();
+    window.scrollTo(0, 0);
+  }
+
+  var areaDot = document.getElementById("area-dot");
+  var areaName = document.getElementById("area-name");
+  var dotsEl = document.getElementById("dots");
+  var ribbon = document.getElementById("ribbon");
+  var ribbonIcon = document.getElementById("ribbon-icon");
+  var ribbonLabel = document.getElementById("ribbon-label");
+  var stepQuestion = document.getElementById("step-question");
+  var stepHint = document.getElementById("step-hint");
+  var nextHint = document.getElementById("next-hint");
+  var gotovoBtn = document.getElementById("gotovo-btn");
+
+  function renderStep() {
+    var area = AREAS[state.areaIndex];
+    var stype = STEP_ORDER[state.stepIndex];
+    var info = STEP_TYPES[stype];
+
+    areaDot.style.background = "var(" + area.color + ")";
+    areaName.textContent = area.name;
+
+    dotsEl.innerHTML = "";
+    STEP_ORDER.forEach(function (s, i) {
+      var d = document.createElement("span");
+      if (i <= state.stepIndex) {
+        d.className = "filled";
+        d.style.setProperty("--step-color", "var(" + STEP_TYPES[s].colorVar + ")");
+      }
+      dotsEl.appendChild(d);
+    });
+
+    document.documentElement.style.setProperty("--current-step-color", "var(" + info.colorVar + ")");
+    ribbon.style.setProperty("--step-color", "var(" + info.colorVar + ")");
+    gotovoBtn.style.setProperty("--step-color", "var(" + info.colorVar + ")");
+
+    ribbonIcon.querySelector("use").setAttribute("href", "#" + info.icon);
+    ribbonLabel.textContent = (state.stepIndex + 1) + " · " + info.label;
+    stepQuestion.textContent = area.steps[stype];
+    stepHint.textContent = info.hint;
+
+    if (state.stepIndex < STEP_ORDER.length - 1) {
+      var nextInfo = STEP_TYPES[STEP_ORDER[state.stepIndex + 1]];
+      nextHint.textContent = "Следеће: корак " + (state.stepIndex + 2) + " · " + nextInfo.label;
+    } else {
+      nextHint.textContent = "Ово је последњи корак — вратићеш се на мапу области.";
+    }
+  }
+
+  function onGotovo() {
+    if (state.stepIndex < STEP_ORDER.length - 1) {
+      state.stepIndex++;
+      renderStep();
+      document.querySelector(".page-card").scrollIntoView({ block: "start", behavior: "auto" });
+    } else {
+      var area = AREAS[state.areaIndex];
+      var done = loadProgress();
+      if (done.indexOf(area.id) === -1) {
+        done.push(area.id);
+        saveProgress(done);
+      }
+      showToast("🎉 Област „" + area.name + "“ је завршена!");
+      backToMap();
+    }
+  }
+
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2600);
+  }
+
+  document.getElementById("back-btn").addEventListener("click", backToMap);
+  gotovoBtn.addEventListener("click", onGotovo);
+  document.getElementById("reset-btn").addEventListener("click", function () {
+    if (confirm("Да обришем сав досадашњи напредак кроз области?")) {
+      saveProgress([]);
+      renderMap();
+    }
+  });
+
+  renderMap();
+})();
+</script>
+</body>
+</html>

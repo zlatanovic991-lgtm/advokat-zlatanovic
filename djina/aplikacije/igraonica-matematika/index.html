@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<title>Đinin sportski kamp brojeva</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="theme-color" content="#1F9D55">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Đinina igraonica">
+<style>
+  :root {
+    --bg: #EAF6EC;
+    --card: #FFFFFF;
+    --ink: #1F2A44;
+    --muted: #8A8AA3;
+    --good: #2EC4B6;
+    --bad: #FF5C7A;
+    --star: #FFC53D;
+    --radius: 26px;
+    --shadow: 0 10px 24px rgba(51,50,74,0.12);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    height: 100%;
+    font-family: 'Baloo 2', 'Comic Sans MS', 'Trebuchet MS', system-ui, sans-serif;
+    background-color: var(--bg);
+    background-image: repeating-linear-gradient(90deg, rgba(255,255,255,0) 0, rgba(255,255,255,0) 70px, rgba(255,255,255,0.45) 70px, rgba(255,255,255,0.45) 140px);
+    color: var(--ink);
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+  }
+  #app {
+    max-width: 720px;
+    margin: 0 auto;
+    min-height: 100%;
+    padding: 18px 18px 40px;
+    display: flex;
+    flex-direction: column;
+  }
+  .screen { display: none; flex-direction: column; flex: 1; animation: fadeIn .35s ease; }
+  .screen.active { display: flex; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px);} to { opacity: 1; transform: translateY(0);} }
+
+  /* ---------- Header ---------- */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 22px; }
+  .brand .mascot { font-size: 34px; position: relative; display: inline-block; }
+  .mascot-accessory { position: absolute; }
+  .star-pill {
+    display: flex; align-items: center; gap: 6px;
+    background: #fff; border-radius: 999px; padding: 8px 14px;
+    box-shadow: var(--shadow); font-weight: 800; font-size: 18px;
+    border: none; font-family: inherit; color: var(--ink); cursor: default;
+  }
+  button.star-pill { cursor: pointer; }
+  .topbar-pills { display: flex; align-items: center; gap: 8px; }
+  .icon-btn {
+    border: none; background: #fff; border-radius: 999px;
+    width: 44px; height: 44px; font-size: 20px; box-shadow: var(--shadow);
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ---------- Start screen (sportski kamp) ---------- */
+  #screen-start { align-items: center; justify-content: center; text-align: center; gap: 16px; position: relative; }
+  .hero {
+    position: relative; width: 100%; max-width: 560px; height: 300px;
+    border-radius: 30px; overflow: hidden; box-shadow: var(--shadow);
+    background: #7FD3FF;
+  }
+  .hero-scene { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+  .hero .mascot-big { position: absolute; left: 50%; bottom: -2px; margin-left: -85px; width: 170px; height: 198px; display: block; }
+  .hero .mascot-big .mascot-accessory { right: 18px; top: 4px; }
+  .hero-ball { position: absolute; right: 21%; bottom: 14px; }
+  .camp-badge {
+    display: inline-block; background: #1F2A44; color: #FFD43B; font-weight: 800;
+    font-size: 14px; letter-spacing: 2px; text-transform: uppercase;
+    padding: 6px 16px; border-radius: 999px; margin-top: 4px;
+  }
+  #screen-start h1 { font-size: 32px; margin: 0; line-height: 1.2; }
+  #screen-start p { color: #4B5A75; font-size: 18px; margin: 0; max-width: 440px; font-weight: 600; }
+  .child-name { cursor: pointer; text-decoration: underline dotted; text-underline-offset: 4px; }
+  .big-btn {
+    border: none; cursor: pointer; font-family: inherit;
+    background: linear-gradient(180deg,#FFD43B,#FFAE1F);
+    color: #4A3200; font-weight: 800; font-size: 22px;
+    padding: 18px 44px; border-radius: 999px;
+    box-shadow: 0 8px 0 #D98200, var(--shadow);
+    transition: transform .06s ease;
+  }
+  .big-btn:active { transform: translateY(6px); box-shadow: 0 2px 0 #D98200; }
+
+  /* ---------- Category grid (dresovi) ---------- */
+  .cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 8px; }
+  @media (max-width: 480px) { .cat-grid { grid-template-columns: 1fr; } }
+  .cat-card {
+    border: none; cursor: pointer; text-align: left; font-family: inherit;
+    border-radius: 24px; padding: 16px 16px 14px; color: #fff;
+    background-image: repeating-linear-gradient(120deg, rgba(255,255,255,0.13) 0, rgba(255,255,255,0.13) 16px, rgba(255,255,255,0) 16px, rgba(255,255,255,0) 32px);
+    box-shadow: inset 0 -7px 0 rgba(0,0,0,0.16), var(--shadow);
+    position: relative; overflow: hidden;
+    min-height: 150px; display: flex; flex-direction: column; justify-content: space-between;
+    transition: transform .08s ease;
+  }
+  .cat-card:hover { transform: translateY(-2px); }
+  .cat-card:active { transform: scale(0.98); }
+  .cat-card .cat-bg { position: absolute; right: -18px; bottom: -22px; opacity: 0.22; pointer-events: none; }
+  .cat-card .cat-head { display: flex; align-items: center; gap: 12px; position: relative; }
+  .cat-card .cat-icon {
+    width: 58px; height: 58px; border-radius: 50%; background: #fff; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.15);
+  }
+  .cat-card .cat-name { font-size: 19px; font-weight: 800; line-height: 1.15; text-shadow: 0 2px 0 rgba(0,0,0,0.15); }
+  .cat-card .cat-body { position: relative; margin-top: 12px; }
+  .cat-card .cat-meta { font-size: 14px; opacity: .95; font-weight: 700; }
+  .cat-progress { height: 10px; background: rgba(0,0,0,0.2); border-radius: 999px; overflow: hidden; margin: 6px 0 8px; }
+  .cat-progress div { height: 100%; background: #FFD43B; border-radius: 999px; }
+  .cat-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .cat-stars {
+    display: inline-flex; align-items: center; gap: 4px; background: rgba(255,255,255,0.95);
+    color: #1F2A44; border-radius: 999px; padding: 2px 10px 2px 6px; font-weight: 800; font-size: 14px;
+  }
+
+  /* ---------- Quiz screen ---------- */
+  .quiz-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .progress-track {
+    flex: 1; height: 14px; background: #EFE7D8; border-radius: 999px; overflow: hidden;
+  }
+  .progress-fill { height: 100%; background: var(--good); border-radius: 999px; transition: width .3s ease; }
+
+  .question-card {
+    background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow);
+    padding: 22px; margin-top: 4px;
+  }
+  .question-text { font-size: 21px; font-weight: 700; line-height: 1.4; white-space: pre-line; }
+  .question-source { font-size: 12px; color: var(--muted); margin-top: 8px; }
+
+  .q-slika { background: #fff; border: 2px solid #EDE6F7; border-radius: 16px; padding: 10px; margin: 14px auto 4px; max-width: 520px; }
+  .q-slika svg { display: block; width: 100%; height: auto; }
+  .mini-table { border-collapse: collapse; margin: 16px auto 4px; font-size: 18px; font-weight: 700; }
+  .mini-table th, .mini-table td {
+    border: 2px solid #E4DCC9; width: 46px; height: 46px; text-align: center;
+  }
+  .mini-table th { background: #FFF1CE; }
+  .mini-table td.unknown { background: #FFE1E8; color: var(--bad); font-size: 22px; }
+
+  .eq-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px; margin: 14px 0 4px; font-size: 18px; font-weight: 700; text-align: center; }
+  @media (max-width: 420px) { .eq-list { grid-template-columns: 1fr; } }
+  .eq-list div.unknown-eq { color: var(--bad); }
+
+  .options { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
+  .opt-btn {
+    font-family: inherit; font-size: 19px; font-weight: 700;
+    border: 3px solid #EFE7D8; background: #fff; color: var(--ink);
+    border-radius: 18px; padding: 16px 18px; text-align: left; cursor: pointer;
+    transition: transform .06s ease, background .15s ease, border-color .15s ease;
+  }
+  .opt-btn:active { transform: scale(0.98); }
+  .opt-btn.selected { background: #FFF6DE; border-color: var(--star); box-shadow: 0 0 0 3px rgba(255,197,61,0.35); }
+  .opt-btn.correct { background: #E4FBF8; border-color: var(--good); color: #147D73; }
+  .opt-btn.wrong { background: #FFE9ED; border-color: var(--bad); color: #B31E3D; }
+  .opt-btn[disabled] { cursor: default; }
+
+  .confirm-row {
+    display: none; flex-direction: column; align-items: center; gap: 10px;
+    margin-top: 18px; padding: 14px; background: #FFF6DE; border-radius: 18px;
+  }
+  .confirm-row.show { display: flex; }
+  .confirm-text { margin: 0; font-weight: 700; font-size: 16px; text-align: center; color: var(--ink); }
+  .confirm-btn {
+    font-family: inherit; border: none; cursor: pointer;
+    background: linear-gradient(180deg,#2EC4B6,#1FA99C); color: #fff;
+    font-weight: 800; font-size: 17px; padding: 12px 26px; border-radius: 999px;
+    box-shadow: 0 6px 0 #148075;
+  }
+  .confirm-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #148075; }
+
+  .feedback-banner {
+    margin-top: 16px; border-radius: 18px; padding: 14px 16px;
+    font-weight: 800; font-size: 18px; display: none; align-items: center; gap: 10px;
+  }
+  .feedback-banner.show { display: flex; }
+  .feedback-banner.good { background: #E4FBF8; color: #147D73; }
+  .feedback-banner.bad { background: #FFE9ED; color: #B31E3D; }
+  .feedback-banner .fb-emoji { font-size: 28px; }
+  .feedback-banner .fb-explain { font-weight: 600; font-size: 15px; display: block; margin-top: 2px; }
+
+  .next-btn {
+    margin-top: 16px; align-self: flex-end;
+    border: none; cursor: pointer; font-family: inherit;
+    background: var(--ink); color: #fff; font-weight: 800; font-size: 17px;
+    padding: 12px 26px; border-radius: 999px; display: none;
+  }
+  .next-btn.show { display: inline-flex; }
+
+  /* ---------- Summary screen ---------- */
+  #screen-summary { align-items: center; justify-content: center; text-align: center; gap: 14px; }
+  #screen-summary .big-emoji { font-size: 80px; }
+  .stars-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; max-width: 360px; }
+  .summary-stats { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px 28px; font-size: 17px; font-weight: 700; }
+  .btn-row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+  .secondary-btn {
+    font-family: inherit; border: 3px solid #EFE7D8; background: #fff; color: var(--ink);
+    font-weight: 800; font-size: 16px; padding: 12px 22px; border-radius: 999px; cursor: pointer;
+  }
+
+  /* ---------- Parent panel ---------- */
+  #screen-parent h2 { margin-top: 0; }
+  .parent-table-wrap { width: 100%; overflow-x: auto; border-radius: 18px; box-shadow: var(--shadow); }
+  .parent-table { width: 100%; min-width: 480px; border-collapse: collapse; background: #fff; border-radius: 18px; overflow: hidden; }
+  .parent-table th, .parent-table td { padding: 12px 10px; text-align: left; font-size: 14px; white-space: nowrap; }
+  .parent-table th { background: #F1EAD9; }
+  .parent-table tr:nth-child(even) td { background: #FBF7EE; }
+  .parent-note { color: var(--muted); font-size: 13px; margin-top: 14px; }
+  .danger-btn {
+    margin-top: 10px; border: none; background: #FFE9ED; color: #B31E3D; font-weight: 800;
+    font-family: inherit; padding: 12px 20px; border-radius: 14px; cursor: pointer; font-size: 14px;
+  }
+  .restart-btn {
+    margin-top: 18px; border: none; background: #E4FBF8; color: #147D73; font-weight: 800;
+    font-family: inherit; padding: 12px 20px; border-radius: 14px; cursor: pointer; font-size: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .back-row { margin-bottom: 14px; }
+
+  /* ---------- Settings row (sound / text size / theme) ---------- */
+  .settings-row { display: flex; gap: 10px; align-items: center; justify-content: flex-end; margin-top: 14px; }
+  .icon-btn.small { width: 40px; height: 40px; font-size: 17px; font-weight: 800; }
+
+  /* ---------- Daily challenge card ---------- */
+  .daily-card {
+    border: none; cursor: pointer; text-align: left; font-family: inherit; width: 100%;
+    border-radius: var(--radius); padding: 16px 18px; color: #fff; margin-bottom: 14px;
+    background: #1F2A44;
+    box-shadow: inset 0 0 0 3px #33456E, inset 0 -6px 0 rgba(0,0,0,0.25), var(--shadow);
+    display: flex; align-items: center; gap: 14px;
+  }
+  .daily-card .daily-icon {
+    width: 52px; height: 52px; border-radius: 14px; background: #FFD43B; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .daily-card .daily-name { color: #FFD43B; letter-spacing: 0.5px; }
+  .daily-card .daily-arrow { margin-left: auto; color: #FFD43B; font-size: 22px; padding-right: 6px; }
+  .daily-card .daily-name { font-size: 18px; font-weight: 800; }
+  .daily-card .daily-meta { font-size: 13px; opacity: .92; font-weight: 600; }
+  .daily-card:active { transform: scale(0.98); }
+  .practice-card { background: #147D73; background-image: none; box-shadow: inset 0 -6px 0 rgba(0,0,0,0.2), var(--shadow); }
+  .practice-card .daily-icon { background: #fff; }
+  .practice-card .daily-name { color: #fff; }
+
+  /* ---------- Napredak: dnevni cilj / nedeljni niz / nivoi ---------- */
+  .napredak-karta {
+    background: #fff; border-radius: var(--radius); box-shadow: var(--shadow);
+    padding: 20px; margin-bottom: 16px;
+  }
+  .napredak-karta h3 { margin: 0 0 12px; font-size: 16px; }
+  .dnevni-bar-track { height: 20px; background: #EFE7D8; border-radius: 999px; overflow: hidden; }
+  .dnevni-bar-fill { height: 100%; background: linear-gradient(90deg,#FFC53D,#FF9F1C); border-radius: 999px; transition: width .3s ease; }
+  .dnevni-bar-tekst { margin-top: 8px; font-size: 14px; color: var(--muted); font-weight: 700; }
+  .nedelja-dani { display: flex; justify-content: space-between; gap: 6px; margin-top: 4px; }
+  .nedelja-dan { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 1; }
+  .nedelja-dan .krug {
+    width: 30px; height: 30px; border-radius: 50%; background: #EFE7D8;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nedelja-dan.aktivan .krug { background: #2EC4B6; }
+  .nedelja-dan.danas .krug { box-shadow: 0 0 0 2px #FFC53D; }
+  .nedelja-dan .slovo { font-size: 11px; color: var(--muted); font-weight: 700; }
+  .majstor-red { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-weight: 700; color: var(--ink); font-size: 14px; }
+  .nivo-put { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+  .nivo-cvor {
+    width: 40px; height: 40px; border-radius: 50%; background: #EFE7D8;
+    display: flex; align-items: center; justify-content: center; font-weight: 800; color: var(--muted); font-size: 13px;
+    position: relative;
+  }
+  .nivo-cvor.otkljucan { background: linear-gradient(180deg,#FFC53D,#FF9F1C); color: #4A3200; }
+  .nivo-cvor.trenutni { box-shadow: 0 0 0 3px rgba(255,197,61,0.5); }
+
+  /* ---------- Prodavnica privilegija ---------- */
+  .prodavnica-grupa-naslov { font-weight: 800; font-size: 15px; margin: 18px 0 8px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+  .privilegija-red, .kupon-row {
+    display: flex; align-items: center; gap: 14px; background: #fff;
+    border-radius: 18px; padding: 14px 16px; box-shadow: var(--shadow); margin-bottom: 10px;
+  }
+  .privilegija-red .privilegija-ikonica, .kupon-row .kupon-ikonica {
+    width: 46px; height: 46px; border-radius: 14px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; background: #FFF6DE;
+  }
+  .privilegija-red .privilegija-naziv, .kupon-row .kupon-naziv { font-weight: 800; font-size: 16px; }
+  .privilegija-red .privilegija-cena, .kupon-row .kupon-datum { font-size: 13px; color: var(--muted); font-weight: 700; }
+  .kupi-btn {
+    margin-left: auto; border: none; font-family: inherit; font-weight: 800; font-size: 14px;
+    padding: 10px 16px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+    background: linear-gradient(180deg,#2EC4B6,#1FA99C); color: #fff;
+  }
+  .kupi-btn[disabled] { background: #EFE7D8; color: var(--muted); cursor: default; }
+  .kupon-status-btn {
+    margin-left: auto; border: none; font-family: inherit; font-weight: 700; font-size: 13px;
+    padding: 8px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+  }
+  .kupon-status-btn.cekanju { background: #FFF1CE; color: #A66A00; }
+  .kupon-status-btn.iskorisceno { background: #E4FBF8; color: #147D73; }
+  .kuponi-prazno { text-align: center; color: var(--muted); font-size: 15px; margin: 16px 0; }
+
+  /* ---------- Proslava (dnevni cilj / nedeljni niz / iznenađenje) ---------- */
+  .kupon-modal-overlay {
+    display: none; position: fixed; inset: 0; background: rgba(51,50,74,0.55);
+    align-items: center; justify-content: center; z-index: 50; padding: 20px;
+  }
+  .kupon-modal-overlay.show { display: flex; }
+  .kupon-modal-card {
+    background: var(--card); border-radius: var(--radius); padding: 30px 26px;
+    text-align: center; max-width: 340px; box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+  }
+  .kupon-modal-card.velika-nagrada { border: 3px solid #FFC53D; }
+  .kupon-modal-ikonica {
+    width: 84px; height: 84px; border-radius: 24px; margin: 0 auto 16px;
+    display: flex; align-items: center; justify-content: center; background: #FFF6DE;
+  }
+  .kupon-modal-card h2 { margin: 0 0 6px; font-size: 22px; }
+  .kupon-modal-card .kupon-modal-naziv { font-size: 22px; font-weight: 800; color: var(--ink); margin-bottom: 6px; }
+  .kupon-modal-card p { color: var(--muted); font-size: 15px; margin: 0 0 20px; }
+
+  /* ---------- Dekorativne zvezdice na pocetnom ekranu ---------- */
+  .start-decor { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .start-decor span { position: absolute; opacity: 0.5; }
+
+  /* ---------- Veći tekst ---------- */
+  html.large-text .question-text { font-size: 26px; }
+  html.large-text .opt-btn { font-size: 22px; padding: 19px 20px; }
+  html.large-text #screen-start h1 { font-size: 37px; }
+  html.large-text #screen-start p { font-size: 21px; }
+  html.large-text .cat-name { font-size: 21px; }
+  html.large-text .cat-meta { font-size: 15px; }
+  html.large-text .confirm-text, html.large-text .confirm-btn { font-size: 19px; }
+  html.large-text .feedback-banner { font-size: 20px; }
+
+  /* ---------- Tamna tema ---------- */
+  html.dark-theme {
+    --bg: #14231B;
+    --card: #2A2640;
+    --ink: #F1EEFB;
+    --muted: #B9B2D6;
+    --shadow: 0 10px 24px rgba(0,0,0,0.5);
+  }
+  html.dark-theme body { background-image: repeating-linear-gradient(90deg, rgba(255,255,255,0) 0, rgba(255,255,255,0) 70px, rgba(255,255,255,0.03) 70px, rgba(255,255,255,0.03) 140px); }
+  html.dark-theme #screen-start p { color: var(--muted); }
+  html.dark-theme .camp-badge { background: #FFD43B; color: #1F2A44; }
+  html.dark-theme .icon-btn,
+  html.dark-theme .star-pill,
+  html.dark-theme .secondary-btn,
+  html.dark-theme .summary-stats { background: #2A2640; color: var(--ink); }
+  html.dark-theme .opt-btn { background: #241F3A; border-color: #40395C; color: var(--ink); }
+  html.dark-theme .opt-btn.selected { background: #3A3355; }
+  html.dark-theme .opt-btn.correct { background: #14413D; border-color: var(--good); color: #7FEFE2; }
+  html.dark-theme .opt-btn.wrong { background: #4A1F2B; border-color: var(--bad); color: #FFB4C4; }
+  html.dark-theme .progress-track { background: #2A2640; }
+  html.dark-theme .confirm-row { background: #3A3355; }
+  html.dark-theme .confirm-text { color: var(--ink); }
+  html.dark-theme .mini-table th, html.dark-theme .mini-table td { border-color: #40395C; }
+  html.dark-theme .mini-table th { background: #2A2640; }
+  html.dark-theme .parent-table { background: #2A2640; }
+  html.dark-theme .parent-table th { background: #3A3355; }
+  html.dark-theme .parent-table tr:nth-child(even) td { background: #241F3A; }
+  html.dark-theme .secondary-btn { border-color: #40395C; }
+  html.dark-theme .kupon-row, html.dark-theme .kupon-modal-card,
+  html.dark-theme .privilegija-red, html.dark-theme .napredak-karta { background: #2A2640; color: var(--ink); }
+  html.dark-theme .kupon-row .kupon-ikonica, html.dark-theme .kupon-modal-ikonica,
+  html.dark-theme .privilegija-red .privilegija-ikonica { background: #3A3355; }
+  html.dark-theme .restart-btn { background: #14413D; color: #7FEFE2; }
+  html.dark-theme .dnevni-bar-track, html.dark-theme .nedelja-dan .krug, html.dark-theme .nivo-cvor { background: #3A3355; }
+  html.dark-theme .kupi-btn[disabled] { background: #3A3355; color: var(--muted); }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ===================== START ===================== -->
+  <div class="screen active" id="screen-start">
+    <div class="start-decor" id="start-decor"></div>
+    <div class="hero">
+      <div class="hero-scene" id="hero-scene"></div>
+      <div class="mascot-big" id="mascot-big"></div>
+      <span class="hero-ball" id="hero-ball"></span>
+    </div>
+    <div class="camp-badge">Sportski kamp brojeva</div>
+    <h1>Zdravo, <span class="child-name" id="child-name" title="Klikni da promeniš ime">Đina</span>!</h1>
+    <p>Spremna za trening? Reši zadatke, skupljaj zvezdice i osvoji medalju kao prava šampionka!</p>
+    <button class="big-btn" id="btn-start">Na teren! ▶</button>
+  </div>
+
+  <!-- ===================== CATEGORY SELECT ===================== -->
+  <div class="screen" id="screen-categories">
+    <div class="topbar">
+      <div class="brand"><span class="mascot" id="mascot-small"></span> Izaberi igru</div>
+      <div class="topbar-pills">
+        <button class="star-pill" id="btn-napredak"><span id="coin-ico"></span> <span id="novcici-broj">0</span></button>
+        <div class="star-pill"><span id="star-ico-total"></span> <span id="total-stars">0</span></div>
+      </div>
+    </div>
+    <button class="daily-card" id="btn-daily">
+      <span class="daily-icon" id="daily-icon"></span>
+      <span>
+        <div class="daily-name">IZAZOV DANA</div>
+        <div class="daily-meta">12 pitanja izmešanih iz svih igara</div>
+      </span>
+      <span class="daily-arrow">▶</span>
+    </button>
+    <button class="daily-card practice-card" id="btn-vezbanje" style="display:none;">
+      <span class="daily-icon" id="practice-icon"></span>
+      <span>
+        <div class="daily-name">Vežbanje grešaka</div>
+        <div class="daily-meta" id="practice-meta">0 zadataka za ponavljanje</div>
+      </span>
+    </button>
+    <div class="cat-grid" id="cat-grid"></div>
+    <div style="flex:1"></div>
+    <div class="settings-row">
+      <button class="icon-btn small" id="btn-sound" title="Zvuk"></button>
+      <button class="icon-btn small" id="btn-textsize" title="Veći tekst">Aa</button>
+      <button class="icon-btn small" id="btn-theme" title="Tamna tema"></button>
+      <button class="icon-btn" id="btn-parent" title="Za roditelje"></button>
+    </div>
+  </div>
+
+  <!-- ===================== QUIZ ===================== -->
+  <div class="screen" id="screen-quiz">
+    <div class="back-row">
+      <button class="icon-btn" id="btn-quiz-back">←</button>
+    </div>
+    <div class="quiz-top">
+      <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+      <div class="star-pill"><span id="star-ico-quiz"></span> <span id="quiz-stars">0</span></div>
+    </div>
+    <div class="question-card">
+      <div class="question-text" id="question-text"></div>
+      <div id="question-extra"></div>
+      <div class="options" id="options"></div>
+      <div class="confirm-row" id="confirm-row">
+        <p class="confirm-text">Jesi li sigurna? Da li je to tvoj konačan odgovor?</p>
+        <button class="confirm-btn" id="btn-confirm">Da, to je moj odgovor <span id="confirm-check"></span></button>
+      </div>
+      <div class="feedback-banner" id="feedback">
+        <span class="fb-emoji" id="fb-emoji"></span>
+        <span>
+          <span id="fb-text"></span>
+          <span class="fb-explain" id="fb-explain"></span>
+        </span>
+      </div>
+      <button class="next-btn" id="btn-next">Dalje →</button>
+    </div>
+  </div>
+
+  <!-- ===================== SUMMARY ===================== -->
+  <div class="screen" id="screen-summary">
+    <div class="big-emoji" id="summary-emoji"></div>
+    <h1 id="summary-title">Bravo!</h1>
+    <div class="stars-row" id="summary-stars"></div>
+    <div class="summary-stats" id="summary-stats"></div>
+    <div class="btn-row">
+      <button class="big-btn" id="btn-replay">Igraj ponovo <span id="replay-ico"></span></button>
+      <button class="secondary-btn" id="btn-to-categories">Sve igre</button>
+    </div>
+  </div>
+
+  <!-- ===================== PARENT PANEL ===================== -->
+  <div class="screen" id="screen-parent">
+    <div class="back-row">
+      <button class="icon-btn" id="btn-parent-back">←</button>
+    </div>
+    <h2><span id="parent-heading-ico"></span> Pregled uspešnosti</h2>
+    <div class="parent-table-wrap"><table class="parent-table" id="parent-table"></table></div>
+    <p class="parent-note">Podaci se čuvaju samo na ovom uređaju (u ovom browseru), nema interneta ni servera.</p>
+    <button class="restart-btn" id="btn-restart-igru"><span id="restart-ico"></span> Restartuj igru (otključaj sve zadatke)</button>
+    <p class="parent-note">Zvezdice i uspešnost ostaju sačuvani - samo se ponovo otključavaju zadaci koje je dete već rešilo, da mogu opet da se pojave.</p>
+    <button class="danger-btn" id="btn-reset">Resetuj sav napredak</button>
+  </div>
+
+  <!-- ===================== MOJ NAPREDAK ===================== -->
+  <div class="screen" id="screen-napredak">
+    <div class="back-row">
+      <button class="icon-btn" id="btn-napredak-back">←</button>
+    </div>
+    <h2><span id="napredak-heading-ico"></span> Moj napredak</h2>
+
+    <div class="napredak-karta">
+      <h3>Dnevni cilj</h3>
+      <div class="dnevni-bar-track"><div class="dnevni-bar-fill" id="dnevni-bar-fill" style="width:0%"></div></div>
+      <div class="dnevni-bar-tekst" id="dnevni-bar-tekst">0 / 5 zadataka danas</div>
+    </div>
+
+    <div class="napredak-karta">
+      <h3>Nedeljni niz</h3>
+      <div class="nedelja-dani" id="nedelja-dani"></div>
+      <div class="majstor-red"><span id="majstor-ico"></span> <span id="majstor-tekst">0 bedževa "Logički Majstor"</span></div>
+    </div>
+
+    <div class="napredak-karta">
+      <h3>Put kroz nivoe</h3>
+      <div class="nivo-put" id="nivo-put"></div>
+    </div>
+
+    <button class="big-btn" id="btn-idi-prodavnica">Prodavnica privilegija ▶</button>
+  </div>
+
+  <!-- ===================== PRODAVNICA PRIVILEGIJA ===================== -->
+  <div class="screen" id="screen-prodavnica">
+    <div class="back-row">
+      <button class="icon-btn" id="btn-prodavnica-back">←</button>
+    </div>
+    <h2><span id="prodavnica-heading-ico"></span> Prodavnica privilegija</h2>
+    <div class="star-pill" style="align-self:flex-start; margin-bottom:14px;"><span id="coin-ico-2"></span> <span id="novcici-broj-2">0</span> novčića</div>
+    <div id="prodavnica-spisak"></div>
+    <p class="prodavnica-note parent-note">Već iskorišćeno / za iskorišćavanje:</p>
+    <div class="kupon-list" id="kupon-list"></div>
+  </div>
+
+  <!-- ===================== PROSLAVA (dnevni cilj / nedeljni niz / iznenađenje) ===================== -->
+  <div class="kupon-modal-overlay" id="proslava-modal">
+    <div class="kupon-modal-card">
+      <div class="kupon-modal-ikonica" id="proslava-modal-ikonica"></div>
+      <h2 id="proslava-modal-naslov">Bravo!</h2>
+      <div class="kupon-modal-naziv" id="proslava-modal-naziv"></div>
+      <p id="proslava-modal-tekst">Odličan posao!</p>
+      <button class="big-btn" id="btn-proslava-modal-ok">Super! ▶</button>
+    </div>
+  </div>
+
+</div>
+
+<script src="zadaci.js"></script>
+<script src="nagrade.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  if (typeof ZADACI_DB === "undefined") {
+    document.getElementById("app").innerHTML =
+      '<div style="margin-top:60px;text-align:center;padding:0 10px;">' +
+      '<div style="font-size:60px;line-height:1;color:#FFA93D;">&#9888;</div>' +
+      '<h2>Fajl zadaci.js nije pronađen</h2>' +
+      '<p style="color:#8A8AA3;font-size:16px;line-height:1.5;">' +
+      'Fajlovi <b>index.html</b> i <b>zadaci.js</b> moraju biti sačuvani ' +
+      'u ISTOM folderu, sa tim istim imenima. Sačuvaj oba fajla ponovo u ' +
+      'jedan prazan folder i otvori index.html iz njega.</p></div>';
+    return;
+  }
+  if (typeof NAGRADE_CONFIG === "undefined") {
+    document.getElementById("app").innerHTML =
+      '<div style="margin-top:60px;text-align:center;padding:0 10px;">' +
+      '<div style="font-size:60px;line-height:1;color:#FFA93D;">&#9888;</div>' +
+      '<h2>Fajl nagrade.js nije pronađen</h2>' +
+      '<p style="color:#8A8AA3;font-size:16px;line-height:1.5;">' +
+      'Fajlovi <b>index.html</b> i <b>nagrade.js</b> moraju biti sačuvani ' +
+      'u ISTOM folderu, sa tim istim imenima. Sačuvaj oba fajla ponovo u ' +
+      'jedan prazan folder i otvori index.html iz njega.</p></div>';
+    return;
+  }
+
+  const STORAGE_KEY = "zekina_igraonica_v1";
+  // PIN da dete slučajno ne uđe u roditeljski panel (restart/reset dugmad su tamo).
+  const RODITELJ_PIN = "0909";
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (e) {}
+    return {
+      stars: {}, stats: {}, ime: "Đina", reseni: [], zvuk: true, tama: false, velikTekst: false,
+      novcici: 0, dnevniCilj: { datum: null, reseno: 0, ostvaren: false }, streakDani: [],
+      nedeljniBonusNedelje: [], majstorBedzevi: 0, nivo: 1, privilegijeIstorija: [],
+      teskiNizZaredom: 0, poslednjeIznenadjenjeDatum: null
+    };
+  }
+  function saveState() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  // ---------------- Datumi (dnevni cilj / nedeljni niz) ----------------
+  function danasnjiDatum() {
+    const d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  // ISO nedelja (ponedeljak-nedelja) - vraca npr. "2026-W35", da grupise dane po nedeljama.
+  function nedeljniKljuc(datumStr) {
+    const d = new Date(datumStr + "T00:00:00");
+    const target = new Date(d.valueOf());
+    const dayNr = (d.getDay() + 6) % 7;
+    target.setDate(target.getDate() - dayNr + 3);
+    const firstThursday = new Date(target.getFullYear(), 0, 4);
+    const diff = target - firstThursday;
+    const week = 1 + Math.round(diff / (7 * 24 * 3600 * 1000));
+    return target.getFullYear() + "-W" + week;
+  }
+
+  // ---------------- Ikonice (sopstveni SVG crteži, ne zavise od emoji fonta) ----------------
+  // Stariji sistemi (npr. Windows 7) često nemaju font za emoji, pa bi se umesto
+  // slicica videli prazni kvadratici. Zato su svi vazni simboli nacrtani rucno.
+  const ICON_PATHS = {
+    rabbit: '<circle cx="9" cy="7.3" r="3.6" fill="#F6C9D9"/><circle cx="9" cy="7.3" r="2.3" fill="#fff"/>' +
+      '<circle cx="15" cy="7.3" r="3.6" fill="#F6C9D9"/><circle cx="15" cy="7.3" r="2.3" fill="#fff"/>' +
+      '<circle cx="12" cy="15" r="8" fill="#fff"/>' +
+      '<circle cx="8.6" cy="14" r="1.1"/><circle cx="15.4" cy="14" r="1.1"/>' +
+      '<path d="M12 16.3l-1.3 2h2.6z" fill="#F4A6C6"/>' +
+      '<path d="M9.5 18.3q2.5 1.6 5 0" fill="none" stroke="#33324A" stroke-width="0.9" stroke-linecap="round"/>',
+    star: '<path d="M12 2.5l2.7 5.9 6.4.8-4.7 4.5 1.2 6.4L12 16.9 6.4 20.1l1.2-6.4-4.7-4.5 6.4-.8z"/>',
+    starOutline: '<path d="M12 2.5l2.7 5.9 6.4.8-4.7 4.5 1.2 6.4L12 16.9 6.4 20.1l1.2-6.4-4.7-4.5 6.4-.8z" fill="none" stroke="currentColor" stroke-width="1.4"/>',
+    plus: '<rect x="10" y="3" width="4" height="18" rx="1.3"/><rect x="3" y="10" width="18" height="4" rx="1.3"/>',
+    bars: '<rect x="3" y="14" width="4.3" height="7" rx="1"/><rect x="9.9" y="9" width="4.3" height="12" rx="1"/><rect x="16.8" y="4" width="4.3" height="17" rx="1"/>',
+    bulb: '<path d="M12 2.3a6.7 6.7 0 0 0-3.8 12.2c.6.4.9 1 .9 1.7v.3h5.8v-.3c0-.7.3-1.3.9-1.7A6.7 6.7 0 0 0 12 2.3z"/>' +
+      '<rect x="9.3" y="18" width="5.4" height="1.6" rx="0.6"/><rect x="9.8" y="20.1" width="4.4" height="1.5" rx="0.6"/>',
+    family: '<circle cx="8.6" cy="7.2" r="3"/><ellipse cx="8.6" cy="18.3" rx="6" ry="5"/>' +
+      '<circle cx="17.4" cy="9" r="2.3"/><ellipse cx="17.4" cy="19" rx="4.6" ry="4"/>',
+    speakerOn: '<path d="M3.5 9v6h3.7l4.8 4V5l-4.8 4H3.5z"/>' +
+      '<path d="M16.2 8.3a5.4 5.4 0 0 1 0 7.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>' +
+      '<path d="M18.7 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+    speakerOff: '<path d="M3.5 9v6h3.7l4.8 4V5l-4.8 4H3.5z"/>' +
+      '<path d="M16.5 9.5l5 5M21.5 9.5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+    moon: '<path d="M20.2 15.3A8.5 8.5 0 0 1 9.7 4.8a8.5 8.5 0 1 0 10.5 10.5z"/>',
+    sun: '<circle cx="12" cy="12" r="4.3"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round">' +
+      '<line x1="12" y1="1.5" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22.5"/>' +
+      '<line x1="1.5" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22.5" y2="12"/>' +
+      '<line x1="4.4" y1="4.4" x2="6.1" y2="6.1"/><line x1="17.9" y1="17.9" x2="19.6" y2="19.6"/>' +
+      '<line x1="4.4" y1="19.6" x2="6.1" y2="17.9"/><line x1="17.9" y1="6.1" x2="19.6" y2="4.4"/></g>',
+    trophy: '<path d="M6 3.5h12v2.3h2.8c.4 0 .7.3.7.7v1.3a4.2 4.2 0 0 1-4.2 4.2h-.3a5.2 5.2 0 0 1-3.5 3.8v2.3h2.8v2h-7.6v-2h2.8v-2.3A5.2 5.2 0 0 1 7.2 12h-.3A4.2 4.2 0 0 1 2.7 7.8V6.5c0-.4.3-.7.7-.7H6V3.5zM4.2 6.5v1.3a2.2 2.2 0 0 0 2.2 2.2V6.5H4.2zm15.6 0h-2.2v3.5a2.2 2.2 0 0 0 2.2-2.2V6.5z"/>',
+    thumbsUp: '<path d="M2.3 21h3.1V10.3H2.3V21zM21.7 11.6a2 2 0 0 0-2-2h-5.9l.8-3.9a2 2 0 0 0-2-2.4c-.4 0-.8.2-1.1.5L7 8.4V21h10.2a2 2 0 0 0 1.9-1.4l2.5-6a2 2 0 0 0 .1-.6v-1.4z"/>',
+    check: '<path d="M4.5 12.7l4.8 4.8L19.5 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>',
+    refresh: '<path d="M18.4 6.6A8 8 0 1 0 20 12h-2.1a6 6 0 1 1-1.8-4.9L13 10h7V3l-1.6 3.6z"/>',
+    sad: '<circle cx="9.3" cy="10.3" r="1.3"/><circle cx="14.7" cy="10.3" r="1.3"/>' +
+      '<path d="M8.5 16c1.1-1.3 2.3-2 3.5-2s2.4.7 3.5 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+    pencil: '<path d="M4.2 19.8l.9-4.2L14.8 6l3.4 3.4-9.7 9.7z"/>' +
+      '<path d="M13.3 7.5l3.4 3.4" stroke="#fff" stroke-width="1.3"/>' +
+      '<path d="M3.5 20.5l1.6-.9.9 1.6z"/>',
+    tree: '<circle cx="12" cy="9.5" r="6.2" fill="#4CAF6D"/><rect x="10.6" y="14.5" width="2.8" height="6.5" rx="1" fill="#8B5E3C"/>',
+    coin: '<circle cx="12" cy="12" r="9.3" fill="#FFC53D"/><circle cx="12" cy="12" r="9.3" fill="none" stroke="#E08A00" stroke-width="1.3"/>' +
+      '<circle cx="12" cy="12" r="5.8" fill="none" stroke="#E08A00" stroke-width="1.1"/>',
+    chest: '<rect x="3.5" y="10.5" width="17" height="9" rx="1.6" fill="#A5682E"/>' +
+      '<path d="M3.5 10.5a8.5 4 0 0 1 17 0z" fill="#C98A42"/>' +
+      '<rect x="10.4" y="10.5" width="3.2" height="3.2" rx="0.8" fill="#FFC53D"/>' +
+      '<rect x="3.5" y="13.4" width="17" height="1.5" fill="#8A5323"/>',
+    medal: '<path d="M8.3 3h2.3l1.4 5-2 1.4z" fill="#E53935"/><path d="M15.7 3h-2.3l-1.4 5 2 1.4z" fill="#1E88E5"/>' +
+      '<circle cx="12" cy="14.5" r="6.3" fill="#FFC53D"/><circle cx="12" cy="14.5" r="6.3" fill="none" stroke="#E08A00" stroke-width="1.2"/>' +
+      '<circle cx="12" cy="14.5" r="3.1" fill="none" stroke="#E08A00" stroke-width="1"/>',
+    music: '<circle cx="6.5" cy="18" r="2.6"/><circle cx="16.5" cy="16" r="2.6"/>' +
+      '<path d="M9 18V5.5l9-2v11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+    book: '<path d="M4 5.5c2.2-1.2 5-1.3 7 0v13c-2-1.3-4.8-1.2-7 0z" fill="currentColor"/>' +
+      '<path d="M20 5.5c-2.2-1.2-5-1.3-7 0v13c2-1.3 4.8-1.2 7 0z" fill="currentColor"/>',
+    dice: '<rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="currentColor"/>' +
+      '<circle cx="8" cy="8" r="1.4" fill="#fff"/><circle cx="16" cy="8" r="1.4" fill="#fff"/>' +
+      '<circle cx="12" cy="12" r="1.4" fill="#fff"/>' +
+      '<circle cx="8" cy="16" r="1.4" fill="#fff"/><circle cx="16" cy="16" r="1.4" fill="#fff"/>',
+    chefHat: '<path d="M6.5 10.8a3.6 3.6 0 0 1 2.2-6.5 3 3 0 0 1 5.6-1.4 3 3 0 0 1 5.6 1.4 3.6 3.6 0 0 1 2.2 6.5c.5.5.9 1.2.9 2v.7H5.6v-.7c0-.8.4-1.5.9-2z" fill="currentColor"/>' +
+      '<rect x="6.5" y="14.5" width="11" height="6.5" rx="1" fill="currentColor"/>',
+    bow: '<path d="M12 12a3 3 0 0 1-3-4.6c-2.6-.3-4.7 1-4.7 2.6S6.4 13 9 13a3 3 0 0 1 3-1z" fill="#E71D73"/>' +
+      '<path d="M12 12a3 3 0 0 0 3-4.6c2.6-.3 4.7 1 4.7 2.6S17.6 13 15 13a3 3 0 0 0-3-1z" fill="#E71D73"/>' +
+      '<circle cx="12" cy="12" r="1.6" fill="#B3155A"/>',
+    picture: '<rect x="2.5" y="4" width="19" height="16" rx="2.5" fill="currentColor"/>' +
+      '<circle cx="8" cy="9.3" r="2" fill="#fff"/><path d="M4.5 18l5-5.5 3.2 3.3 2.6-2.6 4.2 4.8z" fill="#fff"/>',
+    ball: '<circle cx="12" cy="12" r="9.6" fill="#fff" stroke="#1F2A44" stroke-width="1.3"/>' +
+      '<polygon points="12,8.3 15.5,10.8 14.2,14.9 9.8,14.9 8.5,10.8" fill="#1F2A44"/>' +
+      '<g stroke="#1F2A44" stroke-width="1.2"><line x1="12" y1="8.3" x2="12" y2="2.6"/><line x1="15.5" y1="10.8" x2="20.9" y2="9"/>' +
+      '<line x1="14.2" y1="14.9" x2="17.5" y2="19.6"/><line x1="9.8" y1="14.9" x2="6.5" y2="19.6"/><line x1="8.5" y1="10.8" x2="3.1" y2="9"/></g>' +
+      '<path d="M9.6 2.9L12 2.4l2.4.5L12 4.3z M19.6 6.6l1.8 2.6.1 2-1.9-1.5z M4.4 6.6L2.6 9.2l-.1 2 1.9-1.5z M15.5 20.6l2.6-.6 1.2-1.6-2.3.3z M8.5 20.6l-2.6-.6-1.2-1.6 2.3.3z" fill="#1F2A44"/>',
+    ribbon: '<line x1="3.5" y1="20.5" x2="9" y2="13" stroke="#8B5E3C" stroke-width="2" stroke-linecap="round"/>' +
+      '<path d="M9 13c3-4 9-5 10-1.5s-5 4.5-6.5 1.5S16 5 20.5 3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+    goal: '<path d="M3 20V6h18v14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<g stroke="currentColor" stroke-width="0.8" opacity="0.55"><line x1="7.5" y1="6" x2="7.5" y2="20"/><line x1="12" y1="6" x2="12" y2="20"/><line x1="16.5" y1="6" x2="16.5" y2="20"/>' +
+      '<line x1="3" y1="10.5" x2="21" y2="10.5"/><line x1="3" y1="15" x2="21" y2="15"/></g>' +
+      '<circle cx="15.5" cy="17.2" r="2.8" fill="#fff" stroke="#1F2A44" stroke-width="0.9"/><circle cx="15.5" cy="17.2" r="1" fill="#1F2A44"/>',
+    jersey: '<path d="M8.5 3L3 5.8l1.8 4.6 2.4-1V21h9.6V9.4l2.4 1L21 5.8 15.5 3c-.6 1.6-1.9 2.4-3.5 2.4S9.1 4.6 8.5 3z" fill="currentColor"/>' +
+      '<text x="12" y="17.6" font-family="Arial" font-weight="bold" font-size="8" text-anchor="middle" fill="#fff">A</text>',
+    rings: '<line x1="8" y1="1.5" x2="8" y2="9" stroke="#8B5E3C" stroke-width="1.6"/><line x1="16" y1="1.5" x2="16" y2="9" stroke="#8B5E3C" stroke-width="1.6"/>' +
+      '<circle cx="8" cy="14.5" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="14.5" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/>',
+    whistle: '<circle cx="9" cy="14" r="6.5" fill="currentColor"/><rect x="9" y="7.5" width="12.5" height="5.5" rx="1.5" fill="currentColor"/>' +
+      '<circle cx="9" cy="14" r="2.4" fill="#fff"/><path d="M5 6L2.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+    crown: '<path d="M4 18h16l1.2-9.5-4.7 3.3L12 6l-4.5 5.8-4.7-3.3z" fill="#FFC53D"/>' +
+      '<rect x="4" y="18" width="16" height="2.3" rx="0.6" fill="#E08A00"/>'
+  };
+  function ico(name, px, extraStyle) {
+    const inner = ICON_PATHS[name] || "";
+    return `<svg viewBox="0 0 24 24" width="${px}" height="${px}" fill="currentColor" ` +
+      `style="vertical-align:middle;flex-shrink:0;${extraStyle || ""}">${inner}</svg>`;
+  }
+  const CAT_ICONS = {
+    "sabiranje-oduzimanje": "ball",
+    "nizovi-i-obrasci": "ribbon",
+    "logicke-zagonetke": "goal",
+    "nizovi-slova": "jersey",
+    "slikovne-zagonetke": "rings"
+  };
+  // Boje "dresova" za kartice igara (ako kategorija nije ovde, koristi se boja iz zadaci.js).
+  const CAT_BOJE = {
+    "sabiranje-oduzimanje": "#22A447",
+    "nizovi-i-obrasci": "#F0477F",
+    "logicke-zagonetke": "#2F6BEB",
+    "nizovi-slova": "#FF8A1F",
+    "slikovne-zagonetke": "#8B5CF6"
+  };
+  function catBoja(cat) { return CAT_BOJE[cat.id] || cat.boja; }
+
+  // Maskota: devojčica u dresu (crtež, ne zavisi od fonta).
+  function mascotSvg(px) {
+    const h = Math.round(px * 140 / 120);
+    return '<svg viewBox="0 0 120 140" width="' + px + '" height="' + h + '" style="vertical-align:middle;flex-shrink:0;display:block;">' +
+      '<path d="M84 34c14 2 22 16 18 32-2 9-8 14-14 15 6-9 6-24-4-34z" fill="#7A4524"/>' +
+      '<circle cx="85" cy="36" r="5" fill="#F0477F"/>' +
+      '<path d="M18 140c0-30 16-46 42-46s42 16 42 46z" fill="#F0477F"/>' +
+      '<path d="M18 140c0-14 3-25 9-33l10 6c-3 8-4 17-4 27z M102 140c0-14-3-25-9-33l-10 6c3 8 4 17 4 27z" fill="#fff" opacity="0.9"/>' +
+      '<path d="M48 95l12 13 12-13" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>' +
+      '<text x="60" y="134" font-family="Arial" font-weight="bold" font-size="24" text-anchor="middle" fill="#fff">7</text>' +
+      '<rect x="53" y="76" width="14" height="18" rx="5" fill="#F6C5A0"/>' +
+      '<circle cx="60" cy="54" r="28" fill="#FAD6B8"/>' +
+      '<circle cx="32" cy="58" r="5" fill="#FAD6B8"/><circle cx="88" cy="58" r="5" fill="#FAD6B8"/>' +
+      '<path d="M31 56c-3-20 10-33 29-33s32 13 29 33c-4-9-10-14-17-16-8 5-24 7-41 16z" fill="#7A4524"/>' +
+      '<path d="M34 41c8-10 44-10 52 0" fill="none" stroke="#22A447" stroke-width="5" stroke-linecap="round"/>' +
+      '<circle cx="49" cy="58" r="3.6" fill="#1F2A44"/><circle cx="71" cy="58" r="3.6" fill="#1F2A44"/>' +
+      '<circle cx="50.3" cy="56.7" r="1.2" fill="#fff"/><circle cx="72.3" cy="56.7" r="1.2" fill="#fff"/>' +
+      '<circle cx="42" cy="67" r="4.5" fill="#F7A1B8" opacity="0.7"/><circle cx="78" cy="67" r="4.5" fill="#F7A1B8" opacity="0.7"/>' +
+      '<path d="M51 69q9 8 18 0" fill="none" stroke="#1F2A44" stroke-width="2.6" stroke-linecap="round"/>' +
+      '</svg>';
+  }
+
+  // Pozadina početnog ekrana: stadion (nebo, reflektori, tribine, teren sa linijama).
+  function heroSceneSvg() {
+    let traka = "";
+    for (let i = 0; i < 8; i++) {
+      traka += '<rect x="' + (i * 70) + '" y="196" width="35" height="104" fill="#3FB860"/>';
+    }
+    let publika = "";
+    const boje = ["#F0477F", "#FFD43B", "#2F6BEB", "#fff", "#FF8A1F", "#8B5CF6"];
+    for (let r = 0; r < 2; r++) {
+      for (let i = 0; i < 29; i++) {
+        publika += '<circle cx="' + (8 + i * 19.5 + r * 9) + '" cy="' + (158 + r * 14) + '" r="5" fill="' + boje[(i + r * 3) % boje.length] + '" opacity="0.85"/>';
+      }
+    }
+    function reflektor(x) {
+      return '<rect x="' + (x - 2) + '" y="40" width="4" height="120" fill="#5B6B8A"/>' +
+        '<rect x="' + (x - 16) + '" y="24" width="32" height="18" rx="3" fill="#33456E"/>' +
+        '<circle cx="' + (x - 8) + '" cy="33" r="4" fill="#FFF6C8"/><circle cx="' + x + '" cy="33" r="4" fill="#FFF6C8"/><circle cx="' + (x + 8) + '" cy="33" r="4" fill="#FFF6C8"/>';
+    }
+    return '<svg viewBox="0 0 560 300" preserveAspectRatio="xMidYMax slice" width="100%" height="100%" style="display:block;">' +
+      '<rect width="560" height="300" fill="#8ED8FF"/>' +
+      '<circle cx="470" cy="70" r="70" fill="#B5E6FF"/>' +
+      '<ellipse cx="120" cy="80" rx="46" ry="14" fill="#fff" opacity="0.9"/><ellipse cx="150" cy="70" rx="30" ry="14" fill="#fff" opacity="0.9"/>' +
+      '<ellipse cx="400" cy="110" rx="36" ry="11" fill="#fff" opacity="0.8"/>' +
+      reflektor(36) + reflektor(524) +
+      '<rect x="0" y="146" width="560" height="44" fill="#33456E"/>' + publika +
+      '<rect x="0" y="186" width="560" height="10" fill="#fff"/>' +
+      '<rect x="0" y="196" width="560" height="104" fill="#35A955"/>' + traka +
+      '<g fill="none" stroke="#fff" stroke-width="3" opacity="0.9">' +
+      '<line x1="280" y1="196" x2="280" y2="300"/><ellipse cx="280" cy="262" rx="70" ry="30"/>' +
+      '<rect x="-4" y="214" width="66" height="70"/><rect x="498" y="214" width="66" height="70"/></g>' +
+      '<circle cx="280" cy="262" r="4" fill="#fff"/>' +
+      '<line x1="70" y1="262" x2="104" y2="214" stroke="#8B5E3C" stroke-width="5" stroke-linecap="round"/>' +
+      '<path d="M104 214 c-2-26 30-40 38-20 c4 16-22 20-20 2 c-2-26 30-40 38-20 c4 16-22 20-20 2 c-2-26 30-40 38-20 c4 16-22 20-20 2 c-2-26 30-40 38-20 c4 16-22 20-20 2 c4-20 30-30 44-18" fill="none" stroke="#F0477F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '</svg>';
+  }
+  function catIconHtml(catId, px) {
+    if (CAT_ICONS[catId]) return ico(CAT_ICONS[catId], px);
+    return `<span style="font-weight:900;font-size:${Math.round(px * 0.45)}px;letter-spacing:1px;">ABC</span>`;
+  }
+
+  const state = loadState();
+  if (!state.stars) state.stars = {};
+  if (!state.stats) state.stats = {};
+  if (!state.ime) state.ime = "Đina";
+  if (!Array.isArray(state.reseni)) state.reseni = [];
+  if (!Array.isArray(state.pogresni)) state.pogresni = [];
+  if (typeof state.zvuk !== "boolean") state.zvuk = true;
+  if (typeof state.tama !== "boolean") state.tama = false;
+  if (typeof state.velikTekst !== "boolean") state.velikTekst = false;
+
+  // ---------------- Nagrade: novčići / dnevni cilj / nedeljni niz / nivoi ----------------
+  if (typeof state.novcici !== "number") state.novcici = 0;
+  if (!state.dnevniCilj || typeof state.dnevniCilj !== "object") state.dnevniCilj = { datum: null, reseno: 0, ostvaren: false };
+  if (!Array.isArray(state.streakDani)) state.streakDani = [];
+  if (!Array.isArray(state.nedeljniBonusNedelje)) state.nedeljniBonusNedelje = [];
+  if (typeof state.majstorBedzevi !== "number") state.majstorBedzevi = 0;
+  if (typeof state.nivo !== "number") state.nivo = 1;
+  if (!Array.isArray(state.privilegijeIstorija)) state.privilegijeIstorija = [];
+  if (typeof state.teskiNizZaredom !== "number") state.teskiNizZaredom = 0;
+  if (typeof state.poslednjeIznenadjenjeDatum !== "string") state.poslednjeIznenadjenjeDatum = null;
+
+  function ensureDanasnjiCilj() {
+    const danas = danasnjiDatum();
+    if (state.dnevniCilj.datum !== danas) {
+      state.dnevniCilj = { datum: danas, reseno: 0, ostvaren: false };
+    }
+  }
+  ensureDanasnjiCilj();
+
+  // Zadaci koje je dete vec tacno resilo - pamti se trajno (localStorage),
+  // ne ponavljaju se dok se ne klikne "Restartuj igru" u roditeljskom panelu.
+  let reseniSet = new Set(state.reseni);
+  // Zadaci koje je dete pogresilo - ostaju ovde dok se tacno ne rese (za vezbanje).
+  let pogresniSet = new Set(state.pogresni);
+
+  function oznaciResen(id) {
+    reseniSet.add(id);
+    state.reseni = Array.from(reseniSet);
+    if (pogresniSet.has(id)) {
+      pogresniSet.delete(id);
+      state.pogresni = Array.from(pogresniSet);
+    }
+  }
+  function oznaciPogresan(id) {
+    pogresniSet.add(id);
+    state.pogresni = Array.from(pogresniSet);
+  }
+
+  // ---------------- Podešavanja (zvuk / veći tekst / tamna tema) ----------------
+  function applySettingsUI() {
+    document.documentElement.classList.toggle("dark-theme", state.tama);
+    document.documentElement.classList.toggle("large-text", state.velikTekst);
+    document.getElementById("btn-sound").innerHTML = ico(state.zvuk ? "speakerOn" : "speakerOff", 20);
+    document.getElementById("btn-theme").innerHTML = ico(state.tama ? "sun" : "moon", 20);
+  }
+
+  // Mastod i njegov "privesak" - vizuelna nagrada koja se otključava sa nivoom
+  // (bez uticaja na igru, samo lep pokazatelj napretka na mapi).
+  const NIVO_PRIVESAK = [
+    { prag: 10, ikona: "crown" },
+    { prag: 6, ikona: "medal" },
+    { prag: 3, ikona: "bow" }
+  ];
+  function trenutniPrivesak() {
+    for (let i = 0; i < NIVO_PRIVESAK.length; i++) {
+      if (state.nivo >= NIVO_PRIVESAK[i].prag) return NIVO_PRIVESAK[i].ikona;
+    }
+    return null;
+  }
+  function renderMascot() {
+    const privesak = trenutniPrivesak();
+    document.getElementById("mascot-big").innerHTML = mascotSvg(170) +
+      (privesak ? `<span class="mascot-accessory">${ico(privesak, 40)}</span>` : "");
+    document.getElementById("mascot-small").innerHTML = mascotSvg(34) +
+      (privesak ? `<span class="mascot-accessory" style="right:-8px;top:-6px;">${ico(privesak, 16)}</span>` : "");
+  }
+
+  // Popuni sve staticke ikonice (zvezdice, dugmad...) SVG crtezima.
+  renderMascot();
+  document.getElementById("star-ico-total").innerHTML = ico("star", 18, "color:#FFC53D;");
+  document.getElementById("star-ico-quiz").innerHTML = ico("star", 18, "color:#FFC53D;");
+  document.getElementById("daily-icon").innerHTML = ico("trophy", 32, "color:#1F2A44;");
+  document.getElementById("hero-scene").innerHTML = heroSceneSvg();
+  document.getElementById("hero-ball").innerHTML = ico("ball", 46);
+  document.getElementById("btn-parent").innerHTML = ico("family", 20);
+  document.getElementById("parent-heading-ico").innerHTML = ico("family", 22, "color:#FFA93D;");
+  document.getElementById("confirm-check").innerHTML = ico("check", 16);
+  document.getElementById("replay-ico").innerHTML = ico("refresh", 16);
+  document.getElementById("coin-ico").innerHTML = ico("coin", 18, "color:#FFA93D;");
+  document.getElementById("coin-ico-2").innerHTML = ico("coin", 18, "color:#FFA93D;");
+  document.getElementById("practice-icon").innerHTML = ico("whistle", 30, "color:#147D73;");
+  document.getElementById("napredak-heading-ico").innerHTML = ico("bars", 22, "color:#FFA93D;");
+  document.getElementById("prodavnica-heading-ico").innerHTML = ico("coin", 22, "color:#FFA93D;");
+  document.getElementById("majstor-ico").innerHTML = ico("medal", 18, "color:#FFC53D;");
+  applySettingsUI();
+
+  // Dekorativne zvezdice oko maskote na pocetnom ekranu (samo ukras).
+  (function ukrasiPocetniEkran() {
+    const decor = document.getElementById("start-decor");
+    const pozicije = [
+      { top: "62%", left: "4%", size: 22, boja: "#FFC53D", rot: -15 },
+      { top: "70%", left: "88%", size: 18, boja: "#F0477F", rot: 20 },
+      { top: "84%", left: "10%", size: 18, boja: "#2F6BEB", rot: 10 },
+      { top: "86%", left: "84%", size: 24, boja: "#FFAE1F", rot: -25 }
+    ];
+    decor.innerHTML = pozicije.map((p, i) =>
+      `<span style="top:${p.top};left:${p.left};transform:rotate(${p.rot}deg);">${ico("star", p.size, `color:${p.boja};`)}</span>`
+    ).join("");
+  })();
+  document.getElementById("btn-sound").addEventListener("click", () => {
+    state.zvuk = !state.zvuk;
+    saveState();
+    applySettingsUI();
+  });
+  document.getElementById("btn-textsize").addEventListener("click", () => {
+    state.velikTekst = !state.velikTekst;
+    saveState();
+    applySettingsUI();
+  });
+  document.getElementById("btn-theme").addEventListener("click", () => {
+    state.tama = !state.tama;
+    saveState();
+    applySettingsUI();
+  });
+
+  function renderName() {
+    document.querySelectorAll(".child-name").forEach(el => el.textContent = state.ime);
+  }
+  renderName();
+  document.getElementById("child-name").addEventListener("click", () => {
+    const novo = prompt("Kako se zoveš?", state.ime);
+    if (novo && novo.trim()) {
+      state.ime = novo.trim();
+      saveState();
+      renderName();
+    }
+  });
+
+  function ensureCat(catId) {
+    if (!state.stars[catId]) state.stars[catId] = 0;
+    if (!state.stats[catId]) state.stats[catId] = { tacno: 0, ukupno: 0, poslednji: null };
+  }
+  ZADACI_DB.kategorije.forEach(k => ensureCat(k.id));
+
+  function totalStars() {
+    return Object.values(state.stars).reduce((a, b) => a + b, 0);
+  }
+
+  // ---------------- Sound (Web Audio, no files needed) ----------------
+  let audioCtx = null;
+  function getCtx() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    return audioCtx;
+  }
+  function tone(freq, start, dur, type, gainPeak) {
+    if (!state.zvuk) return;
+    const ctx = getCtx();
+    if (!ctx) return;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type || "sine";
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0, ctx.currentTime + start);
+    gain.gain.linearRampToValueAtTime(gainPeak || 0.15, ctx.currentTime + start + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + start + dur);
+    osc.connect(gain).connect(ctx.destination);
+    osc.start(ctx.currentTime + start);
+    osc.stop(ctx.currentTime + start + dur + 0.05);
+  }
+  function playCorrect() {
+    tone(523.25, 0, 0.14, "triangle");
+    tone(659.25, 0.12, 0.14, "triangle");
+    tone(783.99, 0.24, 0.22, "triangle");
+  }
+  function playWrong() {
+    tone(220, 0, 0.18, "sawtooth", 0.08);
+    tone(180, 0.14, 0.22, "sawtooth", 0.08);
+  }
+
+  // ---------------- Navigation ----------------
+  const screens = {};
+  document.querySelectorAll(".screen").forEach(s => screens[s.id] = s);
+  function show(id) {
+    Object.values(screens).forEach(s => s.classList.remove("active"));
+    screens[id].classList.add("active");
+    window.scrollTo(0, 0);
+  }
+
+  document.getElementById("btn-start").addEventListener("click", () => {
+    renderCategories();
+    show("screen-categories");
+  });
+  document.getElementById("btn-parent").addEventListener("click", () => {
+    const unos = prompt("Unesi PIN za roditeljski panel:");
+    if (unos === null) return;
+    if (unos.trim() !== RODITELJ_PIN) {
+      alert("Pogrešan PIN.");
+      return;
+    }
+    renderParent();
+    show("screen-parent");
+  });
+  document.getElementById("btn-parent-back").addEventListener("click", () => show("screen-categories"));
+  document.getElementById("btn-quiz-back").addEventListener("click", () => {
+    renderCategories();
+    show("screen-categories");
+  });
+  document.getElementById("btn-to-categories").addEventListener("click", () => {
+    renderCategories();
+    show("screen-categories");
+  });
+  document.getElementById("btn-napredak").addEventListener("click", () => {
+    renderNapredak();
+    show("screen-napredak");
+  });
+  document.getElementById("btn-napredak-back").addEventListener("click", () => show("screen-categories"));
+  document.getElementById("btn-idi-prodavnica").addEventListener("click", () => {
+    renderProdavnica();
+    show("screen-prodavnica");
+  });
+  document.getElementById("btn-prodavnica-back").addEventListener("click", () => show("screen-napredak"));
+
+  // ---------------- Category screen ----------------
+  function renderCategories() {
+    document.getElementById("total-stars").textContent = totalStars();
+    document.getElementById("novcici-broj").textContent = state.novcici;
+
+    const brojPogresnih = ZADACI_DB.zadaci.filter(z => pogresniSet.has(z.id)).length;
+    const btnVezbanje = document.getElementById("btn-vezbanje");
+    if (brojPogresnih > 0) {
+      btnVezbanje.style.display = "flex";
+      document.getElementById("practice-meta").textContent = brojPogresnih + " zadataka za ponavljanje";
+    } else {
+      btnVezbanje.style.display = "none";
+    }
+
+    const grid = document.getElementById("cat-grid");
+    grid.innerHTML = "";
+    ZADACI_DB.kategorije.forEach(cat => {
+      const zad = ZADACI_DB.zadaci.filter(z => z.kategorija === cat.id);
+      const resenoUKat = zad.filter(z => reseniSet.has(z.id)).length;
+      const stats = state.stats[cat.id];
+      const btn = document.createElement("button");
+      btn.className = "cat-card";
+      const boja = catBoja(cat);
+      btn.style.backgroundColor = boja;
+      const pct = stats.ukupno ? Math.round((stats.tacno / stats.ukupno) * 100) : null;
+      const resPct = zad.length ? Math.round((resenoUKat / zad.length) * 100) : 0;
+      btn.innerHTML = `
+        <span class="cat-bg">${CAT_ICONS[cat.id] ? ico(CAT_ICONS[cat.id], 120, "color:#fff;") : ""}</span>
+        <div class="cat-head">
+          <div class="cat-icon" style="color:${boja};">${catIconHtml(cat.id, 38)}</div>
+          <div class="cat-name">${cat.naziv}</div>
+        </div>
+        <div class="cat-body">
+          <div class="cat-meta">rešeno ${resenoUKat} od ${zad.length}${pct !== null ? " · " + pct + "% tačno" : ""}</div>
+          <div class="cat-progress"><div style="width:${resPct}%"></div></div>
+          <div class="cat-row">
+            <span class="cat-stars">${ico("star", 16, "color:#FFB300;")} ${state.stars[cat.id] || 0}</span>
+          </div>
+        </div>`;
+      btn.addEventListener("click", () => startQuiz(cat.id));
+      grid.appendChild(btn);
+    });
+  }
+
+  // ---------------- Quiz logic ----------------
+  let quiz = null; // { catId, items, index, correctCount, starsEarned }
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  // Zadaci koje je dete već tačno rešilo se izostavljaju (trajno, dok se ne
+  // klikne "Restartuj igru"), a preostali se poređaju od lakših ka težim.
+  function odaberiIPoreajZadatke(spisak) {
+    const nereseni = spisak.filter(z => !reseniSet.has(z.id));
+    const poTezini = {};
+    nereseni.forEach(z => { (poTezini[z.tezina] = poTezini[z.tezina] || []).push(z); });
+    let poredjano = [];
+    Object.keys(poTezini).map(Number).sort((a, b) => a - b).forEach(t => {
+      poredjano = poredjano.concat(shuffle(poTezini[t]));
+    });
+    return poredjano;
+  }
+
+  function updateQuizStars() {
+    const mesoviti = quiz.catId === "izazov-dana" || quiz.catId === "vezbanje";
+    document.getElementById("quiz-stars").textContent =
+      mesoviti ? totalStars() : (state.stars[quiz.catId] || 0);
+  }
+
+  function startQuiz(catId) {
+    const items = odaberiIPoreajZadatke(ZADACI_DB.zadaci.filter(z => z.kategorija === catId));
+    if (!items.length) {
+      alert("Bravo! Već si rešila baš sve zadatke u ovoj igri.\n\nAko želiš da ih rešavaš ponovo, zamoli roditelja da u odeljku 'Za roditelje' klikne 'Restartuj igru'.");
+      return;
+    }
+    quiz = { catId, items, index: 0, correctCount: 0, starsEarned: 0 };
+    updateQuizStars();
+    renderQuestion();
+    show("screen-quiz");
+  }
+
+  function startDailyChallenge() {
+    const izabrani = odaberiIPoreajZadatke(ZADACI_DB.zadaci);
+    if (!izabrani.length) {
+      alert("Bravo! Već si rešila baš sve zadatke iz svih igara.\n\nAko želiš da ih rešavaš ponovo, zamoli roditelja da u odeljku 'Za roditelje' klikne 'Restartuj igru'.");
+      return;
+    }
+    const items = shuffle(izabrani).slice(0, 12).sort((a, b) => a.tezina - b.tezina);
+    quiz = { catId: "izazov-dana", items, index: 0, correctCount: 0, starsEarned: 0 };
+    updateQuizStars();
+    renderQuestion();
+    show("screen-quiz");
+  }
+  document.getElementById("btn-daily").addEventListener("click", startDailyChallenge);
+
+  function startPractice() {
+    const spisak = ZADACI_DB.zadaci.filter(z => pogresniSet.has(z.id));
+    const items = odaberiIPoreajZadatke(spisak);
+    if (!items.length) {
+      alert("Nema trenutno nijednog zadatka za vežbanje. Bravo!");
+      return;
+    }
+    quiz = { catId: "vezbanje", items, index: 0, correctCount: 0, starsEarned: 0 };
+    updateQuizStars();
+    renderQuestion();
+    show("screen-quiz");
+  }
+  document.getElementById("btn-vezbanje").addEventListener("click", startPractice);
+
+  function renderQuestion() {
+    const z = quiz.items[quiz.index];
+    document.getElementById("progress-fill").style.width =
+      Math.round((quiz.index / quiz.items.length) * 100) + "%";
+    document.getElementById("question-text").textContent = z.tekst;
+
+    const extra = document.getElementById("question-extra");
+    extra.innerHTML = "";
+    if (z.slika) {
+      const sl = document.createElement("div");
+      sl.className = "q-slika";
+      sl.innerHTML = z.slika;
+      extra.appendChild(sl);
+    }
+    if (z.tabela) {
+      extra.appendChild(renderTabela(z.tabela));
+    } else if (z.jednacine) {
+      extra.appendChild(renderJednacine(z.jednacine));
+    }
+
+    const opts = document.getElementById("options");
+    opts.innerHTML = "";
+    selected = { value: null, btn: null };
+    shuffle(z.opcije).forEach(opt => {
+      const b = document.createElement("button");
+      b.className = "opt-btn";
+      b.textContent = opt;
+      b.addEventListener("click", () => selectOption(opt, b));
+      opts.appendChild(b);
+    });
+
+    document.getElementById("confirm-row").classList.remove("show");
+    document.getElementById("feedback").classList.remove("show", "good", "bad");
+    document.getElementById("btn-next").classList.remove("show");
+  }
+
+  let selected = { value: null, btn: null };
+
+  function selectOption(opt, btn) {
+    document.querySelectorAll("#options .opt-btn").forEach(b => b.classList.remove("selected"));
+    btn.classList.add("selected");
+    selected = { value: opt, btn: btn };
+    document.getElementById("confirm-row").classList.add("show");
+  }
+
+  document.getElementById("btn-confirm").addEventListener("click", () => {
+    if (!selected.value) return;
+    document.getElementById("confirm-row").classList.remove("show");
+    answer(selected.value, selected.btn);
+  });
+
+  function renderTabela(t) {
+    const table = document.createElement("table");
+    table.className = "mini-table";
+    let html = "<tr><th></th>";
+    t.kolone.forEach(c => html += `<th>${c}</th>`);
+    html += "</tr>";
+    t.vrste.forEach(v => {
+      html += `<tr><th>${v}</th>`;
+      t.kolone.forEach(c => {
+        if (t.upitnik.vrsta === v && t.upitnik.kolona === c) {
+          html += `<td class="unknown">?</td>`;
+        } else if (t.popunjeno[v + "," + c] !== undefined) {
+          html += `<td>${t.popunjeno[v + "," + c]}</td>`;
+        } else {
+          html += `<td></td>`;
+        }
+      });
+      html += "</tr>";
+    });
+    table.innerHTML = html;
+    return table;
+  }
+
+  function renderJednacine(list) {
+    const wrap = document.createElement("div");
+    wrap.className = "eq-list";
+    list.forEach(eq => {
+      const d = document.createElement("div");
+      d.textContent = eq;
+      wrap.appendChild(d);
+    });
+    const unk = document.createElement("div");
+    unk.className = "unknown-eq";
+    unk.textContent = "?";
+    return wrap;
+  }
+
+  function answer(chosen, btn) {
+    const z = quiz.items[quiz.index];
+    const opts = document.querySelectorAll("#options .opt-btn");
+    opts.forEach(b => b.disabled = true);
+
+    const isCorrect = chosen.trim() === z.odgovor.trim();
+    const fb = document.getElementById("feedback");
+    const fbEmoji = document.getElementById("fb-emoji");
+    const fbText = document.getElementById("fb-text");
+    const fbExplain = document.getElementById("fb-explain");
+
+    ensureCat(z.kategorija);
+    state.stats[z.kategorija].ukupno += 1;
+    state.stats[z.kategorija].poslednji = new Date().toISOString();
+
+    if (isCorrect) {
+      btn.classList.add("correct");
+      fb.classList.add("show", "good");
+      const ime = state.ime;
+      const cheer = [
+        `Bravo, ${ime}!`, "Odlično!", "Tako je!", "Super posao!",
+        "Zeka je ponosan na tebe!", "GOOOL!", "Savršen skok, kao na gimnastici!",
+        "To je bilo kao pogodak u gornji ugao!", "Zlatna medalja za ovo!",
+        `Šampionko, ${ime}!`, "Sjajan refleks, kao pravi golman!", "Savršen doskok!"
+      ];
+      fbEmoji.innerHTML = ico("star", 28, "color:#FFC53D;");
+      fbText.textContent = cheer[Math.floor(Math.random() * cheer.length)];
+      quiz.correctCount++;
+      state.stats[z.kategorija].tacno += 1;
+      state.stars[z.kategorija] = (state.stars[z.kategorija] || 0) + 1;
+      oznaciResen(z.id);
+      quiz.starsEarned++;
+      updateQuizStars();
+      playCorrect();
+    } else {
+      btn.classList.add("wrong");
+      opts.forEach(b => { if (b.textContent.trim() === z.odgovor.trim()) b.classList.add("correct"); });
+      fb.classList.add("show", "bad");
+      const gentle = [
+        "Nije baš, ali nema veze!", "Nije bilo gola, ali napad je bio dobar - probaj opet!",
+        "Mala greška u vežbi, hajde još jednom!", "Blizu si bila, pokušaj ponovo!"
+      ];
+      fbEmoji.innerHTML = ico("sad", 28, "color:#B31E3D;");
+      fbText.textContent = gentle[Math.floor(Math.random() * gentle.length)];
+      oznaciPogresan(z.id);
+      state.teskiNizZaredom = 0;
+      playWrong();
+    }
+    fbExplain.textContent = z.objasnjenje || "";
+    saveState();
+
+    obradiDnevniAktivnost();
+    proveriDnevniCiljINiz();
+    if (isCorrect) proveriIznenadjenje(z);
+
+    document.getElementById("btn-next").classList.add("show");
+  }
+
+  // ---------------- Dnevni cilj / nedeljni niz / iznenađenja ----------------
+  // Svaki odgovoren zadatak (tačan ili ne) računa se u dnevni cilj - meri se trud/vreme provedeno u igri.
+  function obradiDnevniAktivnost() {
+    ensureDanasnjiCilj();
+    state.dnevniCilj.reseno += 1;
+    const danas = danasnjiDatum();
+    if (state.streakDani.indexOf(danas) === -1) state.streakDani.push(danas);
+  }
+
+  function proveriDnevniCiljINiz() {
+    const proslave = [];
+    if (!state.dnevniCilj.ostvaren && state.dnevniCilj.reseno >= NAGRADE_CONFIG.dnevniCiljZadataka) {
+      state.dnevniCilj.ostvaren = true;
+      state.novcici += NAGRADE_CONFIG.novciciZaDnevniCilj;
+      state.nivo += 1;
+      proslave.push({ vrsta: "dnevni", novcici: NAGRADE_CONFIG.novciciZaDnevniCilj });
+    }
+    const nedKljuc = nedeljniKljuc(danasnjiDatum());
+    if (state.nedeljniBonusNedelje.indexOf(nedKljuc) === -1) {
+      const brojAktivnih = state.streakDani.filter(d => nedeljniKljuc(d) === nedKljuc).length;
+      if (brojAktivnih >= NAGRADE_CONFIG.nedeljniCiljAktivnihDana) {
+        state.nedeljniBonusNedelje.push(nedKljuc);
+        state.novcici += NAGRADE_CONFIG.novciciZaNedeljniNiz;
+        state.majstorBedzevi += 1;
+        proslave.push({ vrsta: "nedeljni", novcici: NAGRADE_CONFIG.novciciZaNedeljniNiz });
+      }
+    }
+    if (!proslave.length) return;
+    saveState();
+    renderMascot();
+    document.getElementById("novcici-broj").textContent = state.novcici;
+    proslave.forEach(p => dodajProslavu(p.vrsta, p));
+  }
+
+  // "Skriveni kovčeg" - iznenađenje bez najave: ili posle 3 teška zadatka zaredom
+  // tačno iz prvog pokušaja, ili povremeno nasumično (najviše jednom dnevno tim putem).
+  function proveriIznenadjenje(z) {
+    let trigerovano = false;
+    if (z.tezina >= 3) {
+      state.teskiNizZaredom += 1;
+      if (state.teskiNizZaredom >= 3) {
+        state.teskiNizZaredom = 0;
+        trigerovano = true;
+      }
+    }
+    const danas = danasnjiDatum();
+    if (!trigerovano && state.poslednjeIznenadjenjeDatum !== danas && Math.random() < 0.06) {
+      trigerovano = true;
+    }
+    if (!trigerovano) {
+      saveState();
+      return;
+    }
+    state.poslednjeIznenadjenjeDatum = danas;
+    ensureCat(z.kategorija);
+    state.stars[z.kategorija] = (state.stars[z.kategorija] || 0) + 1;
+    saveState();
+    updateQuizStars();
+    dodajProslavu("iznenadjenje", {});
+  }
+
+  // ---------------- Proslava (modal za dnevni cilj / nedeljni niz / iznenađenje) ----------------
+  let proslavaRed = [];
+  function dodajProslavu(vrsta, podaci) {
+    proslavaRed.push({ vrsta: vrsta, podaci: podaci });
+    if (proslavaRed.length === 1) prikaziSledecuProslavu();
+  }
+  function prikaziSledecuProslavu() {
+    if (!proslavaRed.length) return;
+    const p = proslavaRed[0];
+    const naslovEl = document.getElementById("proslava-modal-naslov");
+    const nazivEl = document.getElementById("proslava-modal-naziv");
+    const tekstEl = document.getElementById("proslava-modal-tekst");
+    const ikonicaEl = document.getElementById("proslava-modal-ikonica");
+    const cardEl = document.querySelector("#proslava-modal .kupon-modal-card");
+    cardEl.classList.remove("velika-nagrada");
+    if (p.vrsta === "dnevni") {
+      naslovEl.textContent = "Dnevni cilj ostvaren!";
+      nazivEl.innerHTML = ico("coin", 22, "color:#FFA93D;") + " +" + p.podaci.novcici + " novčića";
+      tekstEl.textContent = "Otključan je sledeći nivo! Nastavi tako.";
+      ikonicaEl.innerHTML = ico("coin", 44, "color:#FFA93D;");
+    } else if (p.vrsta === "nedeljni") {
+      cardEl.classList.add("velika-nagrada");
+      naslovEl.textContent = 'Bedž "Logički Majstor"!';
+      nazivEl.innerHTML = ico("coin", 22, "color:#FFA93D;") + " +" + p.podaci.novcici + " novčića";
+      tekstEl.textContent = "Cela nedelja truda - odlično!";
+      ikonicaEl.innerHTML = ico("medal", 44, "color:#FFC53D;");
+    } else {
+      naslovEl.textContent = "Skriveni kovčeg!";
+      nazivEl.innerHTML = ico("star", 22, "color:#FFC53D;") + " + bonus zvezdica";
+      tekstEl.textContent = "Iznenađenje za tvoj trud!";
+      ikonicaEl.innerHTML = ico("chest", 44, "color:#FFA93D;");
+    }
+    document.getElementById("proslava-modal").classList.add("show");
+  }
+  document.getElementById("btn-proslava-modal-ok").addEventListener("click", () => {
+    proslavaRed.shift();
+    if (proslavaRed.length) {
+      prikaziSledecuProslavu();
+    } else {
+      document.getElementById("proslava-modal").classList.remove("show");
+    }
+  });
+
+  // ---------------- Moj napredak ----------------
+  function renderNapredak() {
+    const cilj = NAGRADE_CONFIG.dnevniCiljZadataka;
+    const danasBroj = Math.min(state.dnevniCilj.reseno, cilj);
+    const pct = Math.round((danasBroj / cilj) * 100);
+    document.getElementById("dnevni-bar-fill").style.width = pct + "%";
+    document.getElementById("dnevni-bar-tekst").textContent = danasBroj + " / " + cilj + " zadataka danas";
+
+    const slova = ["Po", "Ut", "Sr", "Če", "Pe", "Su", "Ne"];
+    const danasStr = danasnjiDatum();
+    const danasDate = new Date();
+    const dayIdx = (danasDate.getDay() + 6) % 7;
+    let dniHtml = "";
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(danasDate);
+      d.setDate(d.getDate() - dayIdx + i);
+      const dStr = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      const aktivan = state.streakDani.indexOf(dStr) !== -1;
+      const jeDanas = dStr === danasStr;
+      dniHtml += '<div class="nedelja-dan ' + (aktivan ? "aktivan" : "") + " " + (jeDanas ? "danas" : "") + '">' +
+        '<div class="krug">' + (aktivan ? ico("check", 14, "color:#fff;") : "") + '</div>' +
+        '<div class="slovo">' + slova[i] + '</div></div>';
+    }
+    document.getElementById("nedelja-dani").innerHTML = dniHtml;
+    document.getElementById("majstor-tekst").textContent =
+      state.majstorBedzevi + (state.majstorBedzevi === 1 ? ' bedž "Logički Majstor"' : ' bedževa "Logički Majstor"');
+
+    const brojNivoa = Math.max(10, state.nivo + 2);
+    let putHtml = "";
+    for (let i = 1; i <= brojNivoa; i++) {
+      const otkljucan = i <= state.nivo;
+      const trenutni = i === state.nivo;
+      putHtml += '<div class="nivo-cvor ' + (otkljucan ? "otkljucan" : "") + " " + (trenutni ? "trenutni" : "") + '">' + i + '</div>';
+    }
+    document.getElementById("nivo-put").innerHTML = putHtml;
+  }
+
+  // ---------------- Prodavnica privilegija ----------------
+  function renderProdavnica() {
+    document.getElementById("novcici-broj-2").textContent = state.novcici;
+    const grupe = { mala: "Male nagrade", srednja: "Srednje nagrade", velika: "Velike nagrade" };
+    let html = "";
+    ["mala", "srednja", "velika"].forEach(nivo => {
+      const stavke = NAGRADE_CONFIG.prodavnica.filter(p => p.nivo === nivo);
+      if (!stavke.length) return;
+      html += '<div class="prodavnica-grupa-naslov">' + grupe[nivo] + '</div>';
+      stavke.forEach(p => {
+        const mozeKupiti = state.novcici >= p.cena;
+        html += '<div class="privilegija-red">' +
+          '<div class="privilegija-ikonica">' + ico(p.ikona || "star", 24, "color:#FFA93D;") + '</div>' +
+          '<div><div class="privilegija-naziv">' + p.naziv + '</div>' +
+          '<div class="privilegija-cena">' + ico("coin", 13, "color:#FFA93D;") + ' ' + p.cena + ' novčića</div></div>' +
+          '<button class="kupi-btn" data-id="' + p.id + '"' + (mozeKupiti ? "" : " disabled") + '>Kupi</button></div>';
+      });
+    });
+    document.getElementById("prodavnica-spisak").innerHTML = html;
+    document.querySelectorAll("#prodavnica-spisak .kupi-btn").forEach(b => {
+      b.addEventListener("click", () => {
+        const item = NAGRADE_CONFIG.prodavnica.find(p => p.id === b.getAttribute("data-id"));
+        if (item) kupiPrivilegiju(item);
+      });
+    });
+    renderPrivilegijeIstorija();
+  }
+
+  function kupiPrivilegiju(item) {
+    if (state.novcici < item.cena) return;
+    state.novcici -= item.cena;
+    state.privilegijeIstorija.push({
+      id: Date.now() + Math.floor(Math.random() * 1000),
+      naziv: item.naziv, cena: item.cena, datum: new Date().toISOString(), iskorisceno: false
+    });
+    saveState();
+    document.getElementById("novcici-broj").textContent = state.novcici;
+    renderProdavnica();
+  }
+
+  function renderPrivilegijeIstorija() {
+    const list = document.getElementById("kupon-list");
+    if (!state.privilegijeIstorija.length) {
+      list.innerHTML = '<div class="kuponi-prazno">Još ništa nije kupljeno u prodavnici.</div>';
+      return;
+    }
+    const redosled = state.privilegijeIstorija.slice().reverse();
+    list.innerHTML = redosled.map(k => {
+      const datumTekst = new Date(k.datum).toLocaleDateString("sr-RS");
+      return '<div class="kupon-row">' +
+        '<div class="kupon-ikonica">' + ico("coin", 22, "color:#FFA93D;") + '</div>' +
+        '<div><div class="kupon-naziv">' + k.naziv + '</div>' +
+        '<div class="kupon-datum">' + datumTekst + '</div></div>' +
+        '<button class="kupon-status-btn ' + (k.iskorisceno ? "iskorisceno" : "cekanju") + '" data-id="' + k.id + '">' +
+        (k.iskorisceno ? "Iskorišćeno" : "Za iskorišćavanje") + '</button></div>';
+    }).join("");
+    list.querySelectorAll(".kupon-status-btn").forEach(b => {
+      b.addEventListener("click", () => {
+        const id = Number(b.getAttribute("data-id"));
+        const k = state.privilegijeIstorija.find(x => x.id === id);
+        if (k) {
+          k.iskorisceno = !k.iskorisceno;
+          saveState();
+          renderPrivilegijeIstorija();
+        }
+      });
+    });
+  }
+
+  document.getElementById("btn-next").addEventListener("click", () => {
+    quiz.index++;
+    if (quiz.index >= quiz.items.length) {
+      finishQuiz();
+    } else {
+      renderQuestion();
+    }
+  });
+
+  function finishQuiz() {
+    const cat = ZADACI_DB.kategorije.find(c => c.id === quiz.catId);
+    const naziv = cat ? cat.naziv : (quiz.catId === "vezbanje" ? "Vežbanje grešaka" : "Izazov dana");
+    const ikonica = cat ? catIconHtml(cat.id, 22)
+      : quiz.catId === "vezbanje" ? ico("pencil", 22, "color:#147D73;")
+      : ico("star", 22, "color:#FFA93D;");
+    const pct = Math.round((quiz.correctCount / quiz.items.length) * 100);
+    document.getElementById("summary-title").textContent =
+      pct === 100 ? "Savršeno!" : pct >= 70 ? "Bravo!" : "Dobar pokušaj!";
+    document.getElementById("summary-emoji").innerHTML =
+      pct === 100 ? ico("trophy", 80, "color:#FFC53D;")
+      : pct >= 70 ? ico("star", 80, "color:#FFC53D;")
+      : ico("thumbsUp", 80, "color:#FF9F1C;");
+    let starsHtml = "";
+    for (let i = 0; i < quiz.items.length; i++) {
+      starsHtml += i < quiz.correctCount
+        ? ico("star", 30, "color:#FFC53D;")
+        : ico("starOutline", 30, "color:#D8CFC0;");
+    }
+    document.getElementById("summary-stars").innerHTML = starsHtml;
+    document.getElementById("summary-stats").innerHTML =
+      `${ikonica} ${naziv}<br>Tačno: ${quiz.correctCount} / ${quiz.items.length} (${pct}%)`;
+    show("screen-summary");
+  }
+
+  document.getElementById("btn-replay").addEventListener("click", () => {
+    if (quiz.catId === "izazov-dana") startDailyChallenge();
+    else if (quiz.catId === "vezbanje") startPractice();
+    else startQuiz(quiz.catId);
+  });
+
+  // ---------------- Parent panel ----------------
+  function renderParent() {
+    const tbl = document.getElementById("parent-table");
+    let html = "<tr><th>Kategorija</th><th>Rešeno</th><th>Tačno</th><th>Uspešnost</th><th>Zvezdice</th></tr>";
+    ZADACI_DB.kategorije.forEach(cat => {
+      const s = state.stats[cat.id];
+      const pct = s.ukupno ? Math.round((s.tacno / s.ukupno) * 100) + "%" : "—";
+      html += `<tr><td>${catIconHtml(cat.id, 18)} ${cat.naziv}</td><td>${s.ukupno}</td><td>${s.tacno}</td><td>${pct}</td><td>${ico("star", 14, "color:#FFA93D;")} ${state.stars[cat.id] || 0}</td></tr>`;
+    });
+    tbl.innerHTML = html;
+  }
+
+  document.getElementById("btn-reset").addEventListener("click", () => {
+    if (confirm("Sigurno želiš da obrišeš sav sačuvani napredak (i zvezdice)?")) {
+      localStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    }
+  });
+
+  document.getElementById("restart-ico").innerHTML = ico("refresh", 16);
+  document.getElementById("btn-restart-igru").addEventListener("click", () => {
+    if (confirm("Svi zadaci će ponovo postati dostupni za igranje (zvezdice i uspešnost ostaju sačuvani). Nastaviti?")) {
+      reseniSet = new Set();
+      state.reseni = [];
+      saveState();
+      renderParent();
+      alert("Gotovo! Svi zadaci su ponovo dostupni za igranje.");
+    }
+  });
+
+})();
+</script>
+</body>
+</html>

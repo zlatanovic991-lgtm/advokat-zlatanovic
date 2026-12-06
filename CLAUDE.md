@@ -19,3 +19,9 @@
   „najviše“, „koliko je za goste“ kad ne treba sabirati, „od pekare“ a ne „od kuće“, dodatna osoba
   u priči, slova Љ/Њ/Џ kao jedno slovo), a među ponuđenim odgovorima je i „očigledan“ pogrešan.
 - Dete je devojčica.
+
+## Gde stoje stvari za dete
+
+- Sve za dete je u folderu `djina/` (aplikacije, testovi, plan). Pregled i plan: `djina/README.md`.
+- Novi kombinovani testovi idu u `djina/testovi/kombinovani/`, ime `GGGG-MM_Naziv-testa.pdf`.
+- Matematička igraonica ima svoja pravila (Windows 7, bez emoji): `djina/aplikacije/igraonica-matematika/CLAUDE.md`.
