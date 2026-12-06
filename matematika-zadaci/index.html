@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
-<title>Zekina matematička igraonica</title>
+<title>Đinin sportski kamp brojeva</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
-<meta name="theme-color" content="#FFC53D">
+<meta name="theme-color" content="#1F9D55">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Đinina igraonica">
 <style>
   :root {
-    --bg: #FFF7EC;
+    --bg: #EAF6EC;
     --card: #FFFFFF;
-    --ink: #33324A;
+    --ink: #1F2A44;
     --muted: #8A8AA3;
     --good: #2EC4B6;
     --bad: #FF5C7A;
@@ -28,7 +28,8 @@
     margin: 0; padding: 0;
     height: 100%;
     font-family: 'Baloo 2', 'Comic Sans MS', 'Trebuchet MS', system-ui, sans-serif;
-    background: var(--bg);
+    background-color: var(--bg);
+    background-image: repeating-linear-gradient(90deg, rgba(255,255,255,0) 0, rgba(255,255,255,0) 70px, rgba(255,255,255,0.45) 70px, rgba(255,255,255,0.45) 140px);
     color: var(--ink);
     -webkit-tap-highlight-color: transparent;
     overscroll-behavior: none;
@@ -67,35 +68,66 @@
     cursor: pointer; display: flex; align-items: center; justify-content: center;
   }
 
-  /* ---------- Start screen ---------- */
-  #screen-start { align-items: center; justify-content: center; text-align: center; gap: 18px; position: relative; }
-  #screen-start .mascot-big { font-size: 96px; position: relative; display: inline-block; }
-  #screen-start h1 { font-size: 30px; margin: 0; line-height: 1.25; }
-  #screen-start p { color: var(--muted); font-size: 18px; margin: 0; max-width: 420px; }
+  /* ---------- Start screen (sportski kamp) ---------- */
+  #screen-start { align-items: center; justify-content: center; text-align: center; gap: 16px; position: relative; }
+  .hero {
+    position: relative; width: 100%; max-width: 560px; height: 300px;
+    border-radius: 30px; overflow: hidden; box-shadow: var(--shadow);
+    background: #7FD3FF;
+  }
+  .hero-scene { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+  .hero .mascot-big { position: absolute; left: 50%; bottom: -2px; margin-left: -85px; width: 170px; height: 198px; display: block; }
+  .hero .mascot-big .mascot-accessory { right: 18px; top: 4px; }
+  .hero-ball { position: absolute; right: 21%; bottom: 14px; }
+  .camp-badge {
+    display: inline-block; background: #1F2A44; color: #FFD43B; font-weight: 800;
+    font-size: 14px; letter-spacing: 2px; text-transform: uppercase;
+    padding: 6px 16px; border-radius: 999px; margin-top: 4px;
+  }
+  #screen-start h1 { font-size: 32px; margin: 0; line-height: 1.2; }
+  #screen-start p { color: #4B5A75; font-size: 18px; margin: 0; max-width: 440px; font-weight: 600; }
   .child-name { cursor: pointer; text-decoration: underline dotted; text-underline-offset: 4px; }
   .big-btn {
     border: none; cursor: pointer; font-family: inherit;
-    background: linear-gradient(180deg,#FFC53D,#FFA93D);
+    background: linear-gradient(180deg,#FFD43B,#FFAE1F);
     color: #4A3200; font-weight: 800; font-size: 22px;
-    padding: 18px 40px; border-radius: 999px;
-    box-shadow: 0 8px 0 #E08A00, var(--shadow);
+    padding: 18px 44px; border-radius: 999px;
+    box-shadow: 0 8px 0 #D98200, var(--shadow);
     transition: transform .06s ease;
   }
-  .big-btn:active { transform: translateY(6px); box-shadow: 0 2px 0 #E08A00; }
+  .big-btn:active { transform: translateY(6px); box-shadow: 0 2px 0 #D98200; }
 
-  /* ---------- Category grid ---------- */
+  /* ---------- Category grid (dresovi) ---------- */
   .cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 8px; }
   @media (max-width: 480px) { .cat-grid { grid-template-columns: 1fr; } }
   .cat-card {
     border: none; cursor: pointer; text-align: left; font-family: inherit;
-    border-radius: var(--radius); padding: 18px; color: #fff;
-    box-shadow: var(--shadow); position: relative; overflow: hidden;
-    min-height: 130px; display: flex; flex-direction: column; justify-content: space-between;
+    border-radius: 24px; padding: 16px 16px 14px; color: #fff;
+    background-image: repeating-linear-gradient(120deg, rgba(255,255,255,0.13) 0, rgba(255,255,255,0.13) 16px, rgba(255,255,255,0) 16px, rgba(255,255,255,0) 32px);
+    box-shadow: inset 0 -7px 0 rgba(0,0,0,0.16), var(--shadow);
+    position: relative; overflow: hidden;
+    min-height: 150px; display: flex; flex-direction: column; justify-content: space-between;
+    transition: transform .08s ease;
   }
-  .cat-card .cat-icon { font-size: 40px; }
-  .cat-card .cat-name { font-size: 19px; font-weight: 800; margin-top: 6px; }
-  .cat-card .cat-meta { font-size: 14px; opacity: .92; font-weight: 600; }
+  .cat-card:hover { transform: translateY(-2px); }
   .cat-card:active { transform: scale(0.98); }
+  .cat-card .cat-bg { position: absolute; right: -18px; bottom: -22px; opacity: 0.22; pointer-events: none; }
+  .cat-card .cat-head { display: flex; align-items: center; gap: 12px; position: relative; }
+  .cat-card .cat-icon {
+    width: 58px; height: 58px; border-radius: 50%; background: #fff; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.15);
+  }
+  .cat-card .cat-name { font-size: 19px; font-weight: 800; line-height: 1.15; text-shadow: 0 2px 0 rgba(0,0,0,0.15); }
+  .cat-card .cat-body { position: relative; margin-top: 12px; }
+  .cat-card .cat-meta { font-size: 14px; opacity: .95; font-weight: 700; }
+  .cat-progress { height: 10px; background: rgba(0,0,0,0.2); border-radius: 999px; overflow: hidden; margin: 6px 0 8px; }
+  .cat-progress div { height: 100%; background: #FFD43B; border-radius: 999px; }
+  .cat-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .cat-stars {
+    display: inline-flex; align-items: center; gap: 4px; background: rgba(255,255,255,0.95);
+    color: #1F2A44; border-radius: 999px; padding: 2px 10px 2px 6px; font-weight: 800; font-size: 14px;
+  }
 
   /* ---------- Quiz screen ---------- */
   .quiz-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
@@ -207,14 +239,22 @@
   .daily-card {
     border: none; cursor: pointer; text-align: left; font-family: inherit; width: 100%;
     border-radius: var(--radius); padding: 16px 18px; color: #fff; margin-bottom: 14px;
-    background: linear-gradient(120deg, #FF9F1C, #E71D73 50%, #7B61FF);
-    box-shadow: var(--shadow); display: flex; align-items: center; gap: 14px;
+    background: #1F2A44;
+    box-shadow: inset 0 0 0 3px #33456E, inset 0 -6px 0 rgba(0,0,0,0.25), var(--shadow);
+    display: flex; align-items: center; gap: 14px;
   }
-  .daily-card .daily-icon { font-size: 34px; }
+  .daily-card .daily-icon {
+    width: 52px; height: 52px; border-radius: 14px; background: #FFD43B; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .daily-card .daily-name { color: #FFD43B; letter-spacing: 0.5px; }
+  .daily-card .daily-arrow { margin-left: auto; color: #FFD43B; font-size: 22px; padding-right: 6px; }
   .daily-card .daily-name { font-size: 18px; font-weight: 800; }
   .daily-card .daily-meta { font-size: 13px; opacity: .92; font-weight: 600; }
   .daily-card:active { transform: scale(0.98); }
-  .practice-card { background: linear-gradient(120deg, #2EC4B6, #147D73); }
+  .practice-card { background: #147D73; background-image: none; box-shadow: inset 0 -6px 0 rgba(0,0,0,0.2), var(--shadow); }
+  .practice-card .daily-icon { background: #fff; }
+  .practice-card .daily-name { color: #fff; }
 
   /* ---------- Napredak: dnevni cilj / nedeljni niz / nivoi ---------- */
   .napredak-karta {
@@ -291,12 +331,12 @@
 
   /* ---------- Dekorativne zvezdice na pocetnom ekranu ---------- */
   .start-decor { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-  .start-decor span { position: absolute; opacity: 0.35; }
+  .start-decor span { position: absolute; opacity: 0.5; }
 
   /* ---------- Veći tekst ---------- */
   html.large-text .question-text { font-size: 26px; }
   html.large-text .opt-btn { font-size: 22px; padding: 19px 20px; }
-  html.large-text #screen-start h1 { font-size: 35px; }
+  html.large-text #screen-start h1 { font-size: 37px; }
   html.large-text #screen-start p { font-size: 21px; }
   html.large-text .cat-name { font-size: 21px; }
   html.large-text .cat-meta { font-size: 15px; }
@@ -305,12 +345,15 @@
 
   /* ---------- Tamna tema ---------- */
   html.dark-theme {
-    --bg: #1E1B2E;
+    --bg: #14231B;
     --card: #2A2640;
     --ink: #F1EEFB;
     --muted: #B9B2D6;
     --shadow: 0 10px 24px rgba(0,0,0,0.5);
   }
+  html.dark-theme body { background-image: repeating-linear-gradient(90deg, rgba(255,255,255,0) 0, rgba(255,255,255,0) 70px, rgba(255,255,255,0.03) 70px, rgba(255,255,255,0.03) 140px); }
+  html.dark-theme #screen-start p { color: var(--muted); }
+  html.dark-theme .camp-badge { background: #FFD43B; color: #1F2A44; }
   html.dark-theme .icon-btn,
   html.dark-theme .star-pill,
   html.dark-theme .secondary-btn,
@@ -343,10 +386,15 @@
   <!-- ===================== START ===================== -->
   <div class="screen active" id="screen-start">
     <div class="start-decor" id="start-decor"></div>
-    <div class="mascot-big" id="mascot-big"></div>
+    <div class="hero">
+      <div class="hero-scene" id="hero-scene"></div>
+      <div class="mascot-big" id="mascot-big"></div>
+      <span class="hero-ball" id="hero-ball"></span>
+    </div>
+    <div class="camp-badge">Sportski kamp brojeva</div>
     <h1>Zdravo, <span class="child-name" id="child-name" title="Klikni da promeniš ime">Đina</span>!</h1>
-    <p>Spremna za igru brojeva sa Zekom? Reši zadatke, skupljaj zvezdice i pokaži svoj šampionski duh!</p>
-    <button class="big-btn" id="btn-start">Idemo! ▶</button>
+    <p>Spremna za trening? Reši zadatke, skupljaj zvezdice i osvoji medalju kao prava šampionka!</p>
+    <button class="big-btn" id="btn-start">Na teren! ▶</button>
   </div>
 
   <!-- ===================== CATEGORY SELECT ===================== -->
@@ -361,9 +409,10 @@
     <button class="daily-card" id="btn-daily">
       <span class="daily-icon" id="daily-icon"></span>
       <span>
-        <div class="daily-name">Izazov dana</div>
+        <div class="daily-name">IZAZOV DANA</div>
         <div class="daily-meta">12 pitanja izmešanih iz svih igara</div>
       </span>
+      <span class="daily-arrow">▶</span>
     </button>
     <button class="daily-card practice-card" id="btn-vezbanje" style="display:none;">
       <span class="daily-icon" id="practice-icon"></span>
@@ -616,6 +665,23 @@
       '<circle cx="12" cy="12" r="1.6" fill="#B3155A"/>',
     picture: '<rect x="2.5" y="4" width="19" height="16" rx="2.5" fill="currentColor"/>' +
       '<circle cx="8" cy="9.3" r="2" fill="#fff"/><path d="M4.5 18l5-5.5 3.2 3.3 2.6-2.6 4.2 4.8z" fill="#fff"/>',
+    ball: '<circle cx="12" cy="12" r="9.6" fill="#fff" stroke="#1F2A44" stroke-width="1.3"/>' +
+      '<polygon points="12,8.3 15.5,10.8 14.2,14.9 9.8,14.9 8.5,10.8" fill="#1F2A44"/>' +
+      '<g stroke="#1F2A44" stroke-width="1.2"><line x1="12" y1="8.3" x2="12" y2="2.6"/><line x1="15.5" y1="10.8" x2="20.9" y2="9"/>' +
+      '<line x1="14.2" y1="14.9" x2="17.5" y2="19.6"/><line x1="9.8" y1="14.9" x2="6.5" y2="19.6"/><line x1="8.5" y1="10.8" x2="3.1" y2="9"/></g>' +
+      '<path d="M9.6 2.9L12 2.4l2.4.5L12 4.3z M19.6 6.6l1.8 2.6.1 2-1.9-1.5z M4.4 6.6L2.6 9.2l-.1 2 1.9-1.5z M15.5 20.6l2.6-.6 1.2-1.6-2.3.3z M8.5 20.6l-2.6-.6-1.2-1.6 2.3.3z" fill="#1F2A44"/>',
+    ribbon: '<line x1="3.5" y1="20.5" x2="9" y2="13" stroke="#8B5E3C" stroke-width="2" stroke-linecap="round"/>' +
+      '<path d="M9 13c3-4 9-5 10-1.5s-5 4.5-6.5 1.5S16 5 20.5 3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+    goal: '<path d="M3 20V6h18v14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<g stroke="currentColor" stroke-width="0.8" opacity="0.55"><line x1="7.5" y1="6" x2="7.5" y2="20"/><line x1="12" y1="6" x2="12" y2="20"/><line x1="16.5" y1="6" x2="16.5" y2="20"/>' +
+      '<line x1="3" y1="10.5" x2="21" y2="10.5"/><line x1="3" y1="15" x2="21" y2="15"/></g>' +
+      '<circle cx="15.5" cy="17.2" r="2.8" fill="#fff" stroke="#1F2A44" stroke-width="0.9"/><circle cx="15.5" cy="17.2" r="1" fill="#1F2A44"/>',
+    jersey: '<path d="M8.5 3L3 5.8l1.8 4.6 2.4-1V21h9.6V9.4l2.4 1L21 5.8 15.5 3c-.6 1.6-1.9 2.4-3.5 2.4S9.1 4.6 8.5 3z" fill="currentColor"/>' +
+      '<text x="12" y="17.6" font-family="Arial" font-weight="bold" font-size="8" text-anchor="middle" fill="#fff">A</text>',
+    rings: '<line x1="8" y1="1.5" x2="8" y2="9" stroke="#8B5E3C" stroke-width="1.6"/><line x1="16" y1="1.5" x2="16" y2="9" stroke="#8B5E3C" stroke-width="1.6"/>' +
+      '<circle cx="8" cy="14.5" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="16" cy="14.5" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/>',
+    whistle: '<circle cx="9" cy="14" r="6.5" fill="currentColor"/><rect x="9" y="7.5" width="12.5" height="5.5" rx="1.5" fill="currentColor"/>' +
+      '<circle cx="9" cy="14" r="2.4" fill="#fff"/><path d="M5 6L2.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
     crown: '<path d="M4 18h16l1.2-9.5-4.7 3.3L12 6l-4.5 5.8-4.7-3.3z" fill="#FFC53D"/>' +
       '<rect x="4" y="18" width="16" height="2.3" rx="0.6" fill="#E08A00"/>'
   };
@@ -625,11 +691,79 @@
       `style="vertical-align:middle;flex-shrink:0;${extraStyle || ""}">${inner}</svg>`;
   }
   const CAT_ICONS = {
-    "sabiranje-oduzimanje": "plus",
-    "nizovi-i-obrasci": "bars",
-    "logicke-zagonetke": "bulb",
-    "slikovne-zagonetke": "picture"
+    "sabiranje-oduzimanje": "ball",
+    "nizovi-i-obrasci": "ribbon",
+    "logicke-zagonetke": "goal",
+    "nizovi-slova": "jersey",
+    "slikovne-zagonetke": "rings"
   };
+  // Boje "dresova" za kartice igara (ako kategorija nije ovde, koristi se boja iz zadaci.js).
+  const CAT_BOJE = {
+    "sabiranje-oduzimanje": "#22A447",
+    "nizovi-i-obrasci": "#F0477F",
+    "logicke-zagonetke": "#2F6BEB",
+    "nizovi-slova": "#FF8A1F",
+    "slikovne-zagonetke": "#8B5CF6"
+  };
+  function catBoja(cat) { return CAT_BOJE[cat.id] || cat.boja; }
+
+  // Maskota: devojčica u dresu (crtež, ne zavisi od fonta).
+  function mascotSvg(px) {
+    const h = Math.round(px * 140 / 120);
+    return '<svg viewBox="0 0 120 140" width="' + px + '" height="' + h + '" style="vertical-align:middle;flex-shrink:0;display:block;">' +
+      '<path d="M84 34c14 2 22 16 18 32-2 9-8 14-14 15 6-9 6-24-4-34z" fill="#7A4524"/>' +
+      '<circle cx="85" cy="36" r="5" fill="#F0477F"/>' +
+      '<path d="M18 140c0-30 16-46 42-46s42 16 42 46z" fill="#F0477F"/>' +
+      '<path d="M18 140c0-14 3-25 9-33l10 6c-3 8-4 17-4 27z M102 140c0-14-3-25-9-33l-10 6c3 8 4 17 4 27z" fill="#fff" opacity="0.9"/>' +
+      '<path d="M48 95l12 13 12-13" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>' +
+      '<text x="60" y="134" font-family="Arial" font-weight="bold" font-size="24" text-anchor="middle" fill="#fff">7</text>' +
+      '<rect x="53" y="76" width="14" height="18" rx="5" fill="#F6C5A0"/>' +
+      '<circle cx="60" cy="54" r="28" fill="#FAD6B8"/>' +
+      '<circle cx="32" cy="58" r="5" fill="#FAD6B8"/><circle cx="88" cy="58" r="5" fill="#FAD6B8"/>' +
+      '<path d="M31 56c-3-20 10-33 29-33s32 13 29 33c-4-9-10-14-17-16-8 5-24 7-41 16z" fill="#7A4524"/>' +
+      '<path d="M34 41c8-10 44-10 52 0" fill="none" stroke="#22A447" stroke-width="5" stroke-linecap="round"/>' +
+      '<circle cx="49" cy="58" r="3.6" fill="#1F2A44"/><circle cx="71" cy="58" r="3.6" fill="#1F2A44"/>' +
+      '<circle cx="50.3" cy="56.7" r="1.2" fill="#fff"/><circle cx="72.3" cy="56.7" r="1.2" fill="#fff"/>' +
+      '<circle cx="42" cy="67" r="4.5" fill="#F7A1B8" opacity="0.7"/><circle cx="78" cy="67" r="4.5" fill="#F7A1B8" opacity="0.7"/>' +
+      '<path d="M51 69q9 8 18 0" fill="none" stroke="#1F2A44" stroke-width="2.6" stroke-linecap="round"/>' +
+      '</svg>';
+  }
+
+  // Pozadina početnog ekrana: stadion (nebo, reflektori, tribine, teren sa linijama).
+  function heroSceneSvg() {
+    let traka = "";
+    for (let i = 0; i < 8; i++) {
+      traka += '<rect x="' + (i * 70) + '" y="196" width="35" height="104" fill="#3FB860"/>';
+    }
+    let publika = "";
+    const boje = ["#F0477F", "#FFD43B", "#2F6BEB", "#fff", "#FF8A1F", "#8B5CF6"];
+    for (let r = 0; r < 2; r++) {
+      for (let i = 0; i < 29; i++) {
+        publika += '<circle cx="' + (8 + i * 19.5 + r * 9) + '" cy="' + (158 + r * 14) + '" r="5" fill="' + boje[(i + r * 3) % boje.length] + '" opacity="0.85"/>';
+      }
+    }
+    function reflektor(x) {
+      return '<rect x="' + (x - 2) + '" y="40" width="4" height="120" fill="#5B6B8A"/>' +
+        '<rect x="' + (x - 16) + '" y="24" width="32" height="18" rx="3" fill="#33456E"/>' +
+        '<circle cx="' + (x - 8) + '" cy="33" r="4" fill="#FFF6C8"/><circle cx="' + x + '" cy="33" r="4" fill="#FFF6C8"/><circle cx="' + (x + 8) + '" cy="33" r="4" fill="#FFF6C8"/>';
+    }
+    return '<svg viewBox="0 0 560 300" preserveAspectRatio="xMidYMax slice" width="100%" height="100%" style="display:block;">' +
+      '<rect width="560" height="300" fill="#8ED8FF"/>' +
+      '<circle cx="470" cy="70" r="70" fill="#B5E6FF"/>' +
+      '<ellipse cx="120" cy="80" rx="46" ry="14" fill="#fff" opacity="0.9"/><ellipse cx="150" cy="70" rx="30" ry="14" fill="#fff" opacity="0.9"/>' +
+      '<ellipse cx="400" cy="110" rx="36" ry="11" fill="#fff" opacity="0.8"/>' +
+      reflektor(36) + reflektor(524) +
+      '<rect x="0" y="146" width="560" height="44" fill="#33456E"/>' + publika +
+      '<rect x="0" y="186" width="560" height="10" fill="#fff"/>' +
+      '<rect x="0" y="196" width="560" height="104" fill="#35A955"/>' + traka +
+      '<g fill="none" stroke="#fff" stroke-width="3" opacity="0.9">' +
+      '<line x1="280" y1="196" x2="280" y2="300"/><ellipse cx="280" cy="262" rx="70" ry="30"/>' +
+      '<rect x="-4" y="214" width="66" height="70"/><rect x="498" y="214" width="66" height="70"/></g>' +
+      '<circle cx="280" cy="262" r="4" fill="#fff"/>' +
+      '<line x1="70" y1="262" x2="104" y2="214" stroke="#8B5E3C" stroke-width="5" stroke-linecap="round"/>' +
+      '<path d="M104 214 c-2-26 30-40 38-20 c4 16-22 20-20 2 c-2-26 30-40 38-20 c4 16-22 20-20 2 c-2-26 30-40 38-20 c4 16-22 20-20 2 c-2-26 30-40 38-20 c4 16-22 20-20 2 c4-20 30-30 44-18" fill="none" stroke="#F0477F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '</svg>';
+  }
   function catIconHtml(catId, px) {
     if (CAT_ICONS[catId]) return ico(CAT_ICONS[catId], px);
     return `<span style="font-weight:900;font-size:${Math.round(px * 0.45)}px;letter-spacing:1px;">ABC</span>`;
@@ -706,24 +840,26 @@
   }
   function renderMascot() {
     const privesak = trenutniPrivesak();
-    document.getElementById("mascot-big").innerHTML = ico("rabbit", 90) +
-      (privesak ? `<span class="mascot-accessory" style="right:-2px;top:-2px;">${ico(privesak, 30)}</span>` : "");
-    document.getElementById("mascot-small").innerHTML = ico("rabbit", 30) +
-      (privesak ? `<span class="mascot-accessory" style="right:-6px;top:-6px;">${ico(privesak, 14)}</span>` : "");
+    document.getElementById("mascot-big").innerHTML = mascotSvg(170) +
+      (privesak ? `<span class="mascot-accessory">${ico(privesak, 40)}</span>` : "");
+    document.getElementById("mascot-small").innerHTML = mascotSvg(34) +
+      (privesak ? `<span class="mascot-accessory" style="right:-8px;top:-6px;">${ico(privesak, 16)}</span>` : "");
   }
 
   // Popuni sve staticke ikonice (zvezdice, dugmad...) SVG crtezima.
   renderMascot();
   document.getElementById("star-ico-total").innerHTML = ico("star", 18, "color:#FFC53D;");
   document.getElementById("star-ico-quiz").innerHTML = ico("star", 18, "color:#FFC53D;");
-  document.getElementById("daily-icon").innerHTML = ico("star", 30, "color:#fff;");
+  document.getElementById("daily-icon").innerHTML = ico("trophy", 32, "color:#1F2A44;");
+  document.getElementById("hero-scene").innerHTML = heroSceneSvg();
+  document.getElementById("hero-ball").innerHTML = ico("ball", 46);
   document.getElementById("btn-parent").innerHTML = ico("family", 20);
   document.getElementById("parent-heading-ico").innerHTML = ico("family", 22, "color:#FFA93D;");
   document.getElementById("confirm-check").innerHTML = ico("check", 16);
   document.getElementById("replay-ico").innerHTML = ico("refresh", 16);
   document.getElementById("coin-ico").innerHTML = ico("coin", 18, "color:#FFA93D;");
   document.getElementById("coin-ico-2").innerHTML = ico("coin", 18, "color:#FFA93D;");
-  document.getElementById("practice-icon").innerHTML = ico("pencil", 30, "color:#fff;");
+  document.getElementById("practice-icon").innerHTML = ico("whistle", 30, "color:#147D73;");
   document.getElementById("napredak-heading-ico").innerHTML = ico("bars", 22, "color:#FFA93D;");
   document.getElementById("prodavnica-heading-ico").innerHTML = ico("coin", 22, "color:#FFA93D;");
   document.getElementById("majstor-ico").innerHTML = ico("medal", 18, "color:#FFC53D;");
@@ -733,14 +869,12 @@
   (function ukrasiPocetniEkran() {
     const decor = document.getElementById("start-decor");
     const pozicije = [
-      { top: "8%", left: "12%", size: 22, boja: "#FFC53D", rot: -15 },
-      { top: "14%", left: "78%", size: 16, boja: "#2EC4B6", rot: 20 },
-      { top: "60%", left: "8%", size: 18, boja: "#E71D73", rot: 10 },
-      { top: "68%", left: "84%", size: 24, boja: "#7B61FF", rot: -25 },
-      { top: "30%", left: "88%", size: 14, boja: "#FF9F1C", rot: 5 },
-      { top: "78%", left: "20%", size: 15, boja: "#FFC53D", rot: 30 }
+      { top: "62%", left: "4%", size: 22, boja: "#FFC53D", rot: -15 },
+      { top: "70%", left: "88%", size: 18, boja: "#F0477F", rot: 20 },
+      { top: "84%", left: "10%", size: 18, boja: "#2F6BEB", rot: 10 },
+      { top: "86%", left: "84%", size: 24, boja: "#FFAE1F", rot: -25 }
     ];
-    decor.innerHTML = pozicije.map(p =>
+    decor.innerHTML = pozicije.map((p, i) =>
       `<span style="top:${p.top};left:${p.left};transform:rotate(${p.rot}deg);">${ico("star", p.size, `color:${p.boja};`)}</span>`
     ).join("");
   })();
@@ -882,15 +1016,22 @@
       const stats = state.stats[cat.id];
       const btn = document.createElement("button");
       btn.className = "cat-card";
-      btn.style.background = cat.boja;
+      const boja = catBoja(cat);
+      btn.style.backgroundColor = boja;
       const pct = stats.ukupno ? Math.round((stats.tacno / stats.ukupno) * 100) : null;
+      const resPct = zad.length ? Math.round((resenoUKat / zad.length) * 100) : 0;
       btn.innerHTML = `
-        <div class="cat-icon">${catIconHtml(cat.id, 40)}</div>
-        <div>
+        <span class="cat-bg">${CAT_ICONS[cat.id] ? ico(CAT_ICONS[cat.id], 120, "color:#fff;") : ""}</span>
+        <div class="cat-head">
+          <div class="cat-icon" style="color:${boja};">${catIconHtml(cat.id, 38)}</div>
           <div class="cat-name">${cat.naziv}</div>
-          <div class="cat-meta">${zad.length} zadataka ${pct !== null ? "· " + pct + "% tačno" : ""}</div>
-          <div class="cat-meta">rešeno ${resenoUKat}/${zad.length}</div>
-          <div class="cat-meta">${ico("star", 14, "color:#fff;")} ${state.stars[cat.id] || 0}</div>
+        </div>
+        <div class="cat-body">
+          <div class="cat-meta">rešeno ${resenoUKat} od ${zad.length}${pct !== null ? " · " + pct + "% tačno" : ""}</div>
+          <div class="cat-progress"><div style="width:${resPct}%"></div></div>
+          <div class="cat-row">
+            <span class="cat-stars">${ico("star", 16, "color:#FFB300;")} ${state.stars[cat.id] || 0}</span>
+          </div>
         </div>`;
       btn.addEventListener("click", () => startQuiz(cat.id));
       grid.appendChild(btn);
