@@ -12,5 +12,10 @@
 - Dete treba da piše šta je na slici, da opiše šta neko radi ili šta se dešava.
 - Levo/desno zadavati samo kao kretanje (NALEVO / NADESNO po mreži, gledano kako dete sedi
   ispred papira), a ne „levo od…“ na slici, jer zbunjuje čiju perspektivu treba uzeti.
-- Dete ume da preskoči pitanja: kod svakog zadatka staviti kućicu „pročitao/la sam do kraja“
-  i broj pitanja, istaknuti glagol (NAPIŠI, ZAOKRUŽI…), a na kraju listu za proveru.
+- BEZ pomagala i upozorenja: nema kućice „pročitao/la sam do kraja“, nema napomena koliko
+  čega ima („ima 4 pitanja“, „ima ih 6“), nema „pažljivo“, „dobro razmisli“, „proveri“, nema
+  liste za proveru na kraju, nema istaknutih (bold/obojenih/velikim slovima) glagola i ključnih reči.
+- Namerno ubacivati zamke (podvale): pitanje se razlikuje od očekivanog (npr. „najmanje“ umesto
+  „najviše“, „koliko je za goste“ kad ne treba sabirati, „od pekare“ a ne „od kuće“, dodatna osoba
+  u priči, slova Љ/Њ/Џ kao jedno slovo), a među ponuđenim odgovorima je i „očigledan“ pogrešan.
+- Dete je devojčica.
