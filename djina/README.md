@@ -14,10 +14,13 @@ Pravila za izradu testova su u `CLAUDE.md` u korenu repozitorijuma.
 
 ### Testovi za štampu (A4 PDF, ćirilica)
 
+Testovi su podeljeni po predmetu: `matematika-i-mislisa/`, `srpski/`, `svet-oko-nas/`.
+Test koji meša sva tri predmeta ide u `kombinovani/`.
+
 | Fajl | Predmet | Napravljen |
 |---|---|---|
-| `testovi/matematika/2026-11_Mala-matematicka-avantura_vezba-Test6.pdf` | matematika, brojevi do 10 | nov. 2026 |
-| `testovi/matematika/2026-11_Mislisa-izazov.pdf` | Mislisa, brojevi do 10 | nov. 2026 |
+| `testovi/matematika-i-mislisa/2026-11_Mala-matematicka-avantura_vezba-Test6.pdf` | matematika, brojevi do 10 | nov. 2026 |
+| `testovi/matematika-i-mislisa/2026-11_Mislisa-izazov.pdf` | Mislisa, brojevi do 10 | nov. 2026 |
 
 Ova dva testa su napravljena pre današnjih pravila (još imaju „Добро погледај“ i slične
 napomene, i nisu povezana pričom). Za vežbu su upotrebljivi, ali novi testovi idu po pravilima.
@@ -31,8 +34,10 @@ djina/
     igraonica-matematika/   ← matematika + Mislisa (igrica)
     svet-oko-nas/           ← svet oko nas (igrica)
   testovi/
-    matematika/             ← stari testovi samo iz matematike
-    kombinovani/            ← novi testovi: srpski + svet oko nas + matematika + Mislisa, jedna priča
+    matematika-i-mislisa/   ← matematika (do 10) i Mislisa zadaci
+    srpski/                 ← srpski jezik
+    svet-oko-nas/           ← svet oko nas
+    kombinovani/            ← sva tri predmeta u jednom testu, kroz jednu priču
 ```
 
 Imenovanje testova: `GGGG-MM_Naziv-testa.pdf` (npr. `2026-12_Zimska-prica.pdf`),
