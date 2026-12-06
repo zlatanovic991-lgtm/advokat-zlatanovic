@@ -84,8 +84,21 @@ kružića za dane u nedelji i "put kroz nivoe"; iz njega se ide u prodavnicu.
 
 ## Baza zadataka
 
-177 zadataka u 4 kategorije (sabiranje-oduzimanje, nizovi-i-obrasci,
-logicke-zagonetke, nizovi-slova). Obrađena cela zbirka "Pripremni zadaci"
-(1-207) + deo testa "Mislisa 2019" - preskočeni samo zadaci koji zavise od
-tačnog izgleda slike (lavirinti, brojanje oblika na crtežu i sl.) jer se ne
-mogu pouzdano preneti u tekst bez rizika od greške.
+222 zadatka u 5 kategorija (sabiranje-oduzimanje, nizovi-i-obrasci,
+logicke-zagonetke, nizovi-slova, slikovne-zagonetke). Obrađena cela zbirka
+"Pripremni zadaci" (1-207) i ceo test "Mislisa 2019" (1-15). Neki zadaci se
+ponavljaju po suštini (npr. 38 i 207), a zadaci koji nemaju ponuđene odgovore
+pretvoreni su u izbor od 5 odgovora (npr. 116).
+
+### Zadaci sa slikom (polje `slika`, id 178-222, decembar 2026)
+
+- Zadatak može imati polje `slika`: kompletan inline `<svg viewBox=...>` string
+  (bez width/height). `renderQuestion()` ga ubacuje u `div.q-slika` (beli okvir,
+  širina 100%), i to radi i u tamnoj temi i na Windows 7 (samo osnovni SVG:
+  rect/circle/path/polygon/text, `<pattern>` za šrafuru/tačkice, bez filtera).
+- Slike su NOVO nacrtane po uzoru na zbirku (ne skenirane), sa istim brojem
+  elemenata kao u knjizi. Odgovori su provereni rešenjima iz knjige (str. 76-111).
+- U SVG tekstu ne koristiti retke Unicode simbole (npr. ⇒) - Arial na Win7 ih
+  nema; strelice crtati kao path.
+- SVG-ovi su generisani Python skriptom van repozitorijuma; za izmenu jedne
+  slike može se direktno menjati string u `zadaci.js`.
