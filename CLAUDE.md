@@ -15,14 +15,20 @@
 - BEZ pomagala i upozorenja: nema kućice „pročitao/la sam do kraja“, nema napomena koliko
   čega ima („ima 4 pitanja“, „ima ih 6“), nema „pažljivo“, „dobro razmisli“, „proveri“, nema
   liste za proveru na kraju, nema istaknutih (bold/obojenih/velikim slovima) glagola i ključnih reči.
-- Namerno ubacivati zamke (podvale): pitanje se razlikuje od očekivanog (npr. „najmanje“ umesto
-  „najviše“, „koliko je za goste“ kad ne treba sabirati, „od pekare“ a ne „od kuće“, dodatna osoba
-  u priči, slova Љ/Њ/Џ kao jedno slovo), a među ponuđenim odgovorima je i „očigledan“ pogrešan.
-- Dete je devojčica.
+- Umerene zamke: najviše jedna do dve zamke (podvale) po testu (npr. „najmanje“ umesto „najviše“,
+  „koliko je za goste“ kad ne treba sabirati, „od pekare“ a ne „od kuće“, dodatna osoba u priči,
+  slova Љ/Њ/Џ kao jedno slovo); ostali zadaci grade sigurnost. Među ponuđenim odgovorima
+  Mislisa zadataka je i „očigledan“ pogrešan.
+- Dete je devojčica, Đina, 7 godina, 1. razred (školska 2026/27).
+- Pored testova i aplikacija pravimo i praktične mini-zadatke: kratke aktivnosti van papira i
+  ekrana (merenje koracima, brojanje predmeta u sobi, crtanje mape, rad rukama) povezane sa gradivom.
+- Celo uputstvo korisnika (podaci o Đini, gradivo, način rada): `djina/PROMPT.md`. Pročitati ga
+  pre izrade testa ili zadatka; polja u [uglastim zagradama] još nisu popunjena.
 
 ## Gde stoje stvari za dete
 
 - Sve za dete je u folderu `djina/` (aplikacije, testovi, plan). Pregled i plan: `djina/README.md`.
 - Testovi idu po predmetu u `djina/testovi/`: `matematika-i-mislisa/`, `srpski/`, `svet-oko-nas/`;
   test koji meša predmete ide u `kombinovani/`. Ime fajla: `GGGG-MM_Naziv-testa.pdf`.
+- Praktični mini-zadaci idu u `djina/mini-zadaci/`.
 - Matematička igraonica ima svoja pravila (Windows 7, bez emoji): `djina/aplikacije/igraonica-matematika/CLAUDE.md`.

@@ -1,7 +1,7 @@
 # Đina — učenje (1. razred)
 
 Sve što je napravljeno za Đinu, na jednom mestu, odvojeno od advokatske aplikacije.
-Pravila za izradu testova su u `CLAUDE.md` u korenu repozitorijuma.
+Uputstvo (podaci o Đini, gradivo, pravila): `PROMPT.md`. Kratka pravila za Claude: `CLAUDE.md` u korenu repozitorijuma.
 
 ## Šta postoji
 
@@ -30,6 +30,8 @@ napomene, i nisu povezana pričom). Za vežbu su upotrebljivi, ali novi testovi 
 ```
 djina/
   README.md                 ← ovaj pregled i plan
+  PROMPT.md                 ← uputstvo za Claude (dorađuje se)
+  mini-zadaci/              ← praktične aktivnosti van papira i ekrana
   aplikacije/
     igraonica-matematika/   ← matematika + Mislisa (igrica)
     svet-oko-nas/           ← svet oko nas (igrica)
@@ -46,12 +48,14 @@ tako da se sortiraju po datumu.
 ## Plan dalje
 
 1. **Kombinovani testovi** (glavni pravac): jedan test mesečno ili pred svaki školski test,
-   jedna priča kroz ceo test, sa zamkama, bez rešenja. Idu u `testovi/kombinovani/`.
+   jedna priča kroz ceo test, jedna do dve zamke, bez rešenja. Idu u `testovi/kombinovani/`.
 2. **Srpski u aplikaciji**: dodati u igraonicu kategoriju za srpski (slova, Љ/Њ/Џ,
    „napiši šta je na slici“), ili posebnu malu aplikaciju po uzoru na svet oko nas.
 3. **Jedan početni ekran**: `djina/index.html` sa tri velika dugmeta
    (Matematika · Svet oko nas · Srpski), da Đina sve otvara sa jednog mesta.
-4. **Praćenje**: posle svakog urađenog testa zapisati u ovu datoteku šta joj je bilo teško,
+4. **Praktični mini-zadaci**: kratke aktivnosti po kući i napolju (merenje koracima,
+   brojanje, mapa sobe), vezane za ono što se radi u školi. Idu u `mini-zadaci/`.
+5. **Praćenje**: posle svakog urađenog testa zapisati u ovu datoteku šta joj je bilo teško,
    pa sledeći test cilja baš to.
 
 ### Dnevnik (šta je rađeno i šta je bilo teško)
