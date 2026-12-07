@@ -5,7 +5,7 @@
 - **NIKADA ne davati rešenja.** Ni u PDF-u (bez strane sa rešenjima), ni u porukama u chatu,
   osim ako korisnik izričito ne traži rešenja za konkretan test.
 - Testovi su na srpskom, ćirilica, štampana slova, A4 PDF spreman za štampu.
-- Korisnik voli kombinovane testove: srpski + svet oko nas + matematika (do 10) + Mislisa
+- Korisnik voli kombinovane testove: srpski + svet oko nas + matematika (do 20) + Mislisa
   (pitanja sa ponuđenim odgovorima (А)–(Д), trik-pitanja), povezane jednom pričom kroz ceo
   test, tako da se svaki zadatak nadovezuje na prethodni. Ne nabacivati nepovezane zadatke.
 - Zadaci za vežbu ne smeju da liče na zadatke sa pravog testa.
@@ -19,11 +19,17 @@
   „koliko je za goste“ kad ne treba sabirati, „od pekare“ a ne „od kuće“, dodatna osoba u priči,
   slova Љ/Њ/Џ kao jedno slovo); ostali zadaci grade sigurnost. Među ponuđenim odgovorima
   Mislisa zadataka je i „očigledan“ pogrešan.
-- Dete je devojčica, Đina, 7 godina, 1. razred (školska 2026/27).
+- Dete je devojčica, Đina, 7 godina, 1. razred (školska 2026/27). Čita i piše sva slova,
+  zna sve brojeve, najčešće računa do 20. Sve joj dobro ide, ali je nepažljiva: ne pročita
+  zadatak do kraja, pomeša zaokruži/podvuci. Zato u istom testu mešati različite radnje
+  (zaokruži, podvuci, precrtaj, oboji, poveži, upiši) i važan podatak stavljati na kraj
+  rečenice, bez isticanja i bez upozorenja.
+- Gradivo šalje korisnik; testove praviti samo iz poslatog gradiva, a ako ga nema, pitati.
+  Datume testova i Mislise javlja korisnik.
 - Pored testova i aplikacija pravimo i praktične mini-zadatke: kratke aktivnosti van papira i
   ekrana (merenje koracima, brojanje predmeta u sobi, crtanje mape, rad rukama) povezane sa gradivom.
 - Celo uputstvo korisnika (podaci o Đini, gradivo, način rada): `djina/PROMPT.md`. Pročitati ga
-  pre izrade testa ili zadatka; polja u [uglastim zagradama] još nisu popunjena.
+  pre izrade testa ili zadatka.
 
 ## Gde stoje stvari za dete
 
