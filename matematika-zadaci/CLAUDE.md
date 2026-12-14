@@ -2,7 +2,7 @@
 
 Edukativna web aplikacija za vežbanje matematike/logike za dete od 6 godina (Đina),
 napravljena na osnovu skenirane zbirke zadataka ("Pripremni zadaci za takmičenje
-Mislisa" + test "Mislisa 2019", izdavač Arhimedes).
+Misliša" + test "Misliša 2019", izdavač Arhimedes).
 
 ## VAŽNO: ciljni uređaj je Windows 7
 
@@ -86,7 +86,7 @@ kružića za dane u nedelji i "put kroz nivoe"; iz njega se ide u prodavnicu.
 
 222 zadatka u 5 kategorija (sabiranje-oduzimanje, nizovi-i-obrasci,
 logicke-zagonetke, nizovi-slova, slikovne-zagonetke). Obrađena cela zbirka
-"Pripremni zadaci" (1-207) i ceo test "Mislisa 2019" (1-15). Neki zadaci se
+"Pripremni zadaci" (1-207) i ceo test "Misliša 2019" (1-15). Neki zadaci se
 ponavljaju po suštini (npr. 38 i 207), a zadaci koji nemaju ponuđene odgovore
 pretvoreni su u izbor od 5 odgovora (npr. 116).
 

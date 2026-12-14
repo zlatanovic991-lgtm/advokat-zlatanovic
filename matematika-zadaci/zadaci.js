@@ -1745,7 +1745,7 @@ const ZADACI_DB = {
       opcije: ["8", "9", "10", "11", "12"],
       odgovor: "10",
       objasnjenje: "Nedostaju brojevi 7 i 3, pa je njihov zbir 7+3=10.",
-      izvor: "Mislisa 2019, 1. razred, zad. 2, str. 104"
+      izvor: "Misliša 2019, 1. razred, zad. 2, str. 104"
     },
     {
       id: 170,
@@ -1755,7 +1755,7 @@ const ZADACI_DB = {
       opcije: ["LAKOŠ", "KOŠLA", "ŠKOLA", "ŠOLAK", "KALOŠ"],
       odgovor: "ŠKOLA",
       objasnjenje: "Redom dobijamo: Š, ŠK, ŠKOL (O ide između K i L), pa na kraju ŠKOLA (A na kraju).",
-      izvor: "Mislisa 2019, 1. razred, zad. 3, str. 104"
+      izvor: "Misliša 2019, 1. razred, zad. 3, str. 104"
     },
     {
       id: 171,
@@ -1765,7 +1765,7 @@ const ZADACI_DB = {
       opcije: ["13", "14", "15", "16", "18"],
       odgovor: "14",
       objasnjenje: "Jarac 4 + vrapci 3×2=6 + konj 4 = 14.",
-      izvor: "Mislisa 2019, 1. razred, zad. 5, str. 105"
+      izvor: "Misliša 2019, 1. razred, zad. 5, str. 105"
     },
     {
       id: 172,
@@ -1775,7 +1775,7 @@ const ZADACI_DB = {
       opcije: ["Raša", "Saša", "Jaša", "Miša", "Maša"],
       odgovor: "Saša",
       objasnjenje: "Jaša > Raša > Saša, pa je Saša najniži.",
-      izvor: "Mislisa 2019, 1. razred, zad. 6, str. 106"
+      izvor: "Misliša 2019, 1. razred, zad. 6, str. 106"
     },
     {
       id: 173,
@@ -1785,7 +1785,7 @@ const ZADACI_DB = {
       opcije: ["1 i 2", "0 i 2", "0 i 1", "2 i 0", "0 i 0"],
       odgovor: "0 i 1",
       objasnjenje: "9+0+1=10, a 0 i 1 su različiti brojevi.",
-      izvor: "Mislisa 2019, 1. razred, zad. 7, str. 106"
+      izvor: "Misliša 2019, 1. razred, zad. 7, str. 106"
     },
     {
       id: 174,
@@ -1795,7 +1795,7 @@ const ZADACI_DB = {
       opcije: ["2", "3", "4", "5", "6"],
       odgovor: "4",
       objasnjenje: "7 − 3 = 4 ptice su odletele (3 su ostale).",
-      izvor: "Mislisa 2019, 1. razred, zad. 8, str. 106"
+      izvor: "Misliša 2019, 1. razred, zad. 8, str. 106"
     },
     {
       id: 175,
@@ -1805,7 +1805,7 @@ const ZADACI_DB = {
       opcije: ["2", "3", "4", "5", "6"],
       odgovor: "3",
       objasnjenje: "U tekstu piše da su sve OSIM 3 odletele - znači 3 su ostale.",
-      izvor: "Mislisa 2019, 1. razred, zad. 9, str. 106"
+      izvor: "Misliša 2019, 1. razred, zad. 9, str. 106"
     },
     {
       id: 176,
@@ -1815,7 +1815,7 @@ const ZADACI_DB = {
       opcije: ["4", "5", "9", "13", "14"],
       odgovor: "9",
       objasnjenje: "Kad god oduzmeš isti broj koji si dodao, on se poništi: ostaje samo 5+4=9, bez obzira koji si broj zamislio.",
-      izvor: "Mislisa 2019, 1. razred, zad. 12, str. 107"
+      izvor: "Misliša 2019, 1. razred, zad. 12, str. 107"
     },
     {
       id: 177,
@@ -1825,7 +1825,7 @@ const ZADACI_DB = {
       opcije: ["Goran", "Ranko", "Marija", "Sanja", "Nemoguće je odrediti"],
       odgovor: "Sanja",
       objasnjenje: "Redosled po visini: Goran < Ranko < Marija < Sanja, pa je Sanja najviša.",
-      izvor: "Mislisa 2019, 1. razred, zad. 14, str. 108"
+      izvor: "Misliša 2019, 1. razred, zad. 14, str. 108"
     },
     {
       id: 178,
@@ -2260,7 +2260,7 @@ const ZADACI_DB = {
       opcije: ["1", "2", "3", "4", "5"],
       odgovor: "3",
       objasnjenje: "Na vrhu torte broj 3 je crni kružić, a na ostalim tortama beli.",
-      izvor: "Mislisa 2019, 1. razred, zad. 1, str. 104"
+      izvor: "Misliša 2019, 1. razred, zad. 1, str. 104"
     },
     {
       id: 218,
@@ -2271,7 +2271,7 @@ const ZADACI_DB = {
       opcije: ["1 par", "2 para", "3 para", "4 para", "5 pari"],
       odgovor: "1 par",
       objasnjenje: "Jednake su samo dve rukavice sa crnom tačkom i jednom trakom na manžetni. Sve ostale se razlikuju po šari ili manžetni.",
-      izvor: "Mislisa 2019, 1. razred, zad. 4, str. 105"
+      izvor: "Misliša 2019, 1. razred, zad. 4, str. 105"
     },
     {
       id: 219,
@@ -2282,7 +2282,7 @@ const ZADACI_DB = {
       opcije: ["2", "3", "4", "5", "6"],
       odgovor: "4",
       objasnjenje: "Uklone se gornji i donji štapić drugog i četvrtog kvadrata. Ostaju prvi, treći i peti kvadrat.",
-      izvor: "Mislisa 2019, 1. razred, zad. 10, str. 107"
+      izvor: "Misliša 2019, 1. razred, zad. 10, str. 107"
     },
     {
       id: 220,
@@ -2293,7 +2293,7 @@ const ZADACI_DB = {
       opcije: ["8", "9", "10", "11", "13"],
       odgovor: "10",
       objasnjenje: "Pravilo: gde je polje bilo obojeno, sada je prazno, i obrnuto. Na slici 3 ima 10 zvezdica, pa na slici 4 tih 10 polja ostaje prazno.",
-      izvor: "Mislisa 2019, 1. razred, zad. 11, str. 107"
+      izvor: "Misliša 2019, 1. razred, zad. 11, str. 107"
     },
     {
       id: 221,
@@ -2304,7 +2304,7 @@ const ZADACI_DB = {
       opcije: ["13", "12", "11", "10", "6"],
       odgovor: "13",
       objasnjenje: "Ima 6 malih trouglova, 4 trougla od po dva mala, 2 trougla od po tri mala i 1 veliki trougao: 6 + 4 + 2 + 1 = 13.",
-      izvor: "Mislisa 2019, 1. razred, zad. 13, str. 108"
+      izvor: "Misliša 2019, 1. razred, zad. 13, str. 108"
     },
     {
       id: 222,
@@ -2315,7 +2315,7 @@ const ZADACI_DB = {
       opcije: ["15", "14", "13", "12", "10"],
       odgovor: "12",
       objasnjenje: "Rezultat veći od 8 imaju polja: 6+3, 10−1, 3+2+4, 8−2+3, 5+5, 2+6+1, 6+1+3, 4+5, 1+8, 4+2+4, 9+0 i 8+1. To je 12 polja.",
-      izvor: "Mislisa 2019, 1. razred, zad. 15, str. 108"
+      izvor: "Misliša 2019, 1. razred, zad. 15, str. 108"
     }
   ]
 };

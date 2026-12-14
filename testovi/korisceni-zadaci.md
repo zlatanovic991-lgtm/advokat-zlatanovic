@@ -17,7 +17,7 @@ Spisak tipova/postavki zadataka iz poslatih testova. Bez rešenja.
 - Semafor za pešake: koje svetlo znači čekaj
 - Subota + 2 dana
 
-## Mislisa: sportski kamp (7 zadataka)
+## Misliša: sportski kamp (7 zadataka)
 - Red: treća od početka, četvrta od kraja
 - Koliko kvadrata ima zastavica (mreža 2×2)
 - Dve vage: lopta = 2 obruča, obruč = 3 kocke
@@ -26,7 +26,7 @@ Spisak tipova/postavki zadataka iz poslatih testova. Bez rešenja.
 - 3 devojčice i pas: koliko nogu
 - 3 dresa se osuše za 2 sata, koliko za 6 okačenih zajedno
 
-## Iz prve verzije Mislisa testa (15 zad.), takođe poslato
+## Iz prve verzije Misliša testa (15 zad.), takođe poslato
 - Lopta+lopta=8, lopta+patika=7 (slikovna jednačina)
 - Broj na dresu veći od 6, manji od 9, nije 7
 - Niz brojeva na dresovima 10, 8, 6, ?, 2

@@ -5,7 +5,7 @@
 - **NIKADA ne davati rešenja.** Ni u PDF-u (bez strane sa rešenjima), ni u porukama u chatu,
   osim ako korisnik izričito ne traži rešenja za konkretan test.
 - Testovi su na srpskom, ćirilica, štampana slova, A4 PDF spreman za štampu.
-- Korisnik voli kombinovane testove: srpski + svet oko nas + matematika (do 10) + Mislisa
+- Korisnik voli kombinovane testove: srpski + svet oko nas + matematika (do 10) + Misliša
   (pitanja sa ponuđenim odgovorima (А)–(Д), trik-pitanja), povezane jednom pričom kroz ceo
   test, tako da se svaki zadatak nadovezuje na prethodni. Ne nabacivati nepovezane zadatke.
 - Zadaci za vežbu ne smeju da liče na zadatke sa pravog testa.
@@ -21,9 +21,10 @@
 - Dete je devojčica.
 - Jezik mora biti prirodan, kako se zaista govori (npr. TRENER / TRENERKA, nikako „trenerica“).
   Pre slanja pročitati svaku rečenicu i ispraviti sve što zvuči kao doslovan prevod ili rogobatno.
-- Kad korisnik traži „Mislisa“ test, to su SAMO zadaci tipa Mislisa (matematika/logika sa
+- Kad korisnik traži „Misliša“ test, to su SAMO zadaci tipa Misliša (matematika/logika sa
   ponuđenim odgovorima (А)–(Д)), bez srpskog i sveta oko nas. Ako broj zadataka nije rečen,
   pitati ili praviti kraći test (oko 7 zadataka), ne 13–15.
 - Gotove testove UVEK slati mejlom na vladimirzlatanovic47@gmail.com (PDF u prilogu), bez rešenja.
 - Zadaci se NE ponavljaju iz testa u test (ni isti zadatak sa drugim brojevima/likovima).
   Pre pravljenja novog testa pročitati `testovi/korisceni-zadaci.md` i posle ga dopuniti.
+- Takmičenje se piše MISLIŠA (ćirilica: МИСЛИША), nikako „Mislisa“.
