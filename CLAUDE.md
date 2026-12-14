@@ -19,3 +19,8 @@
   „najviše“, „koliko je za goste“ kad ne treba sabirati, „od pekare“ a ne „od kuće“, dodatna osoba
   u priči, slova Љ/Њ/Џ kao jedno slovo), a među ponuđenim odgovorima je i „očigledan“ pogrešan.
 - Dete je devojčica.
+- Jezik mora biti prirodan, kako se zaista govori (npr. TRENER / TRENERKA, nikako „trenerica“).
+  Pre slanja pročitati svaku rečenicu i ispraviti sve što zvuči kao doslovan prevod ili rogobatno.
+- Kad korisnik traži „Mislisa“ test, to su SAMO zadaci tipa Mislisa (matematika/logika sa
+  ponuđenim odgovorima (А)–(Д)), bez srpskog i sveta oko nas. Ako broj zadataka nije rečen,
+  pitati ili praviti kraći test (oko 7 zadataka), ne 13–15.
