@@ -27,4 +27,5 @@
 - Gotove testove UVEK slati mejlom na vladimirzlatanovic47@gmail.com (PDF u prilogu), bez rešenja.
 - Zadaci se NE ponavljaju iz testa u test (ni isti zadatak sa drugim brojevima/likovima).
   Pre pravljenja novog testa pročitati `testovi/korisceni-zadaci.md` i posle ga dopuniti.
-- Takmičenje se piše MISLIŠA (ćirilica: МИСЛИША), nikako „Mislisa“.
+- Takmičenje se piše MISLIŠA (ne „Mislisa“), ALI se to ime NIKAD ne piše u testu, naslovu, imenu
+  fajla ni u mejlu: dete ne sme da zna da vežba za Mislišu. Naslov testa samo po priči (npr. „СПОРТСКИ КАМП“).
