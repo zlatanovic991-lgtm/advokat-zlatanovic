@@ -24,3 +24,6 @@
 - Kad korisnik traži „Mislisa“ test, to su SAMO zadaci tipa Mislisa (matematika/logika sa
   ponuđenim odgovorima (А)–(Д)), bez srpskog i sveta oko nas. Ako broj zadataka nije rečen,
   pitati ili praviti kraći test (oko 7 zadataka), ne 13–15.
+- Gotove testove UVEK slati mejlom na vladimirzlatanovic47@gmail.com (PDF u prilogu), bez rešenja.
+- Zadaci se NE ponavljaju iz testa u test (ni isti zadatak sa drugim brojevima/likovima).
+  Pre pravljenja novog testa pročitati `testovi/korisceni-zadaci.md` i posle ga dopuniti.
