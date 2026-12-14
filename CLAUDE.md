@@ -29,5 +29,5 @@
   Pre pravljenja novog testa pročitati `testovi/korisceni-zadaci.md` i posle ga dopuniti.
 - Takmičenje se piše MISLIŠA (ne „Mislisa“), ALI se to ime NIKAD ne piše u testu, naslovu, imenu
   fajla ni u mejlu: dete ne sme da zna da vežba za Mislišu. Naslov testa samo po priči (npr. „СПОРТСКИ КАМП“).
-- Likovi u testovima i igrama: ĐINA (nadimak „Đina Leva Noga“), drugarice NADA, MEGI i DRAGINJA,
-  trener MILADIN. Tata: smeđa kosa, brada, naočare. Mama: lepa, nasmejana, dobrica.
+- Likovi u testovima i igrama: ĐINA (ćerka korisnika, ona rešava/igra) i njene saigračice
+  ĐINA LEVA NOGA (druga devojčica, NIJE ista osoba kao Đina!), NADA, MEGI i DRAGINJA; trener MILADIN. Tata: smeđa kosa, brada, naočare. Mama: lepa, nasmejana, dobrica.
