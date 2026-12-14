@@ -50,3 +50,19 @@ Spisak tipova/postavki zadataka iz poslatih testova. Bez rešenja.
 - Teške: dodavanje u krug posle 7 dodavanja; 3 majice i 2 šorca; zajedno 7, jedna 1 više; tribina 3 reda po 3 + 1;
   6 zastavica u krug, čunjevi između; strane od 3. do 7.; dala 2 i 3, ostalo 4; 7 devojčica, 4 fudbal, 5 gimnastika;
   nalepnice 1, +2, duplo; golovi svakog dana 1 više, pon-sre; krug, preko puta, po 2 sa strane; 5 lopti na dve, bar po jedna
+
+## Društvena igra: dodatnih 48 kartica (decembar 2026)
+- Lake: banane pre/posle (pitanje samo posle); obula jednu patiku; 8 je za 3 veći od; pištaljka 2+3; prsti na 2 ruke;
+  koliko cifara ima 10; ispred/iza u redu od dve; medalje subota 2, nedelja 0; 5 žutih i 5 zelenih čunjeva;
+  ćoškovi kvadrata; broj 6 naopako; 4 devojčice i 4 dečaka (koliko devojčica); 5 ili 3+3; polovina od 6 šnala;
+  šutira samo levom nogom; SLIKE: 4 preklopljena obruča; latinski kvadrat krug/kvadrat/trougao; lopte u golu i van gola;
+  dve kockice 3 i 4; redovi lopti/obruča/traka (čega najmanje)
+- Srednje: golovi 4, 2 manje, isto (zajedno); stepenik 3, +4, -2; dvocifreni manji od 13; cifra 1 od 1 do 10;
+  8 kriški na dve; Megi između Nade (2) i Draginje (4); plivanje svakog drugog dana od 1. marta; 10 kapa, 3 i 3;
+  lopta+obruč 9, lopta 5; zajedno 6, Nada 6; brojanje unazad od 10, peti broj; gol u 3. minutu, 4 kasnije;
+  SLIKE: strelica koja se okreće za osminu kruga; trougao sa vodoravnom linijom; isti dres (pruga, broj 7);
+  građevina od 5 kocaka (2×2 + 1)
+- Teške: 3 crvene i 3 plave, najmanje za 2 iste boje; ko je skočila najdalje (4 devojčice); kula 4+3+2+1;
+  puž na stubu od 5 m (2 gore, 1 dole); po 2 ostane jedna, po 3 ostane jedna, manje od 10; 2 sestre i 1 brat;
+  traka na 3 pa svaki na 2; zbir dva ista broja do 10; dva dresa od 1 do 9 sa zbirom 10; gumice po 2, Megi 3, ukupno 9;
+  10 šuteva, gol 2 poena, 8 poena; SLIKA: trougao sa dve linije iz vrha
