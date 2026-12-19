@@ -31,3 +31,16 @@
   fajla ni u mejlu: dete ne sme da zna da vežba za Mislišu. Naslov testa samo po priči (npr. „СПОРТСКИ КАМП“).
 - Likovi u testovima i igrama: ĐINA (ćerka korisnika, ona rešava/igra) i njene saigračice
   ĐINA LEVA NOGA (druga devojčica, NIJE ista osoba kao Đina!), NADA, MEGI i DRAGINJA; trener MILADIN. Tata: smeđa kosa, brada, naočare. Mama: lepa, nasmejana, dobrica.
+
+## Štampanje (kućni štampač Canon MG2500, inkjet, BEZ automatske obostrane štampe)
+
+- Štedeti mastilo: bele površine, boja samo u ivicama, sličicama i svetlim nijansama (bez punih obojenih pozadina).
+- Sadržaj na A4 smanjiti tako da sa svih strana ostane ≥ 20 mm, i centrirati.
+- Štampač pomera otisak ~5,5 mm ULEVO pri prvom prolazu: lice (neparne strane) unapred pomeriti 5,5 mm udesno
+  (izmereno: na papiru tada 20 / 21 mm).
+- Kartice (lice + poleđina) u JEDNOM PDF-u, naizmenično lice pa poleđina, okretanje po dužoj ivici.
+- Pri ručnom vraćanju lista pomeranje poleđine je NEPREDVIDIVO (merili 24/17, pa 12/29 mm), zato poleđina
+  NIKAD nema okvir po kartici: svaki red je neprekidna traka u boji nivoa sa ponovljenim sličicama/natpisom,
+  ~14 mm šira od kartica levo i desno (i ~4 mm gore/dole). Seče se samo po linijama na licu.
+  Gotov primer: `testovi/Kartice-obostrano-Canon.pdf`.
+- Uvek štampati na 100% (stvarna veličina), ne „prilagodi stranici“.
